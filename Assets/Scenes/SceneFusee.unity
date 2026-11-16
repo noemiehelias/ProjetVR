@@ -857,6 +857,10 @@ PrefabInstance:
       propertyPath: _centerEyeCamera
       value: 
       objectReference: {fileID: 769419152}
+    - target: {fileID: 3903482226883268838, guid: 0a7d2469f24041c4284c66706f84c45e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4148778239110795873, guid: 0a7d2469f24041c4284c66706f84c45e, type: 3}
       propertyPath: m_Name
       value: '[BuildingBlock] OVRComprehensiveInteractionRig'
@@ -1159,6 +1163,7 @@ GameObject:
   - component: {fileID: 2089677219}
   - component: {fileID: 2089677218}
   - component: {fileID: 2089677217}
+  - component: {fileID: 2089677222}
   m_Layer: 0
   m_Name: '[BuildingBlock] Camera Rig'
   m_TagString: Untagged
@@ -1330,6 +1335,21 @@ Transform:
   - {fileID: 1865583203}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2089677222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2089677216}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6e25fdc8f4d5f04e8ec56c4ac0f25e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpaceFlight
+  playerEyes: {fileID: 769419155}
+  speed: 50
+  boostMultiplier: 5
 --- !u!4 &577048278479942581 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 52652632905133235, guid: 819fe3ca51c661f4786df2e7e022ecb8, type: 3}
