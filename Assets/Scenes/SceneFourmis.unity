@@ -4893,7 +4893,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df8e1d778abf442e4bec449c360e9e1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Oculus.VR::OVRScreenFade
-  fadeTime: 1
+  fadeTime: 0.6
   fadeColor: {r: 0.01, g: 0.01, b: 0.01, a: 1}
   fadeOnStart: 1
   renderQueue: 5000
@@ -10379,6 +10379,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransition
   nextSceneName: SceneSouris
   head: {fileID: 0}
+  screenFade: {fileID: 0}
+  fadeDuration: 0.6
+  autoChange: 1
+  autoChangeDelay: 60
 --- !u!65 &1826714505
 BoxCollider:
   m_ObjectHideFlags: 0
