@@ -14,7 +14,7 @@ OcclusionCullingSettings:
 RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
-  m_Fog: 1
+  m_Fog: 0
   m_FogColor: {r: 0.74, g: 0.81, b: 0.88, a: 1}
   m_FogMode: 1
   m_FogDensity: 0.01
@@ -1159,7 +1159,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlightComfortVignette
   flight: {fileID: 10383998}
   tunneling: {fileID: 295281451}
-  minimumFov: 120
+  fovWithoutEffect: 110
+  fovAtFullEffect: 70
+  turnWeight: 1
+  accelerationWeight: 0.6
   accelerationForFullEffect: 12
   fadeInSpeed: 4
   fadeOutSpeed: 1.5
@@ -1184,9 +1187,8 @@ MonoBehaviour:
   acceleration: 10
   deceleration: 14
   deadZone: 0.15
-  snapTurnAngle: 45
-  snapTurnThreshold: 0.75
-  snapTurnReset: 0.35
+  turnSpeed: 60
+  turnAcceleration: 240
   minAltitude: 0.1
   maxAltitude: 220
   boundsMargin: 60
@@ -51447,6 +51449,7 @@ GameObject:
   m_Component:
   - component: {fileID: 790003353}
   - component: {fileID: 790003354}
+  - component: {fileID: 790003355}
   m_Layer: 0
   m_Name: Cockpit_Helico
   m_TagString: Untagged
@@ -51514,6 +51517,23 @@ MonoBehaviour:
   flight: {fileID: 10383998}
   display: {fileID: 169932764}
   refreshInterval: 0.1
+--- !u!114 &790003355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 790003352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a05e1e5da4ff05746865bdc567812c92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CockpitFollowHead
+  head: {fileID: 1482845735}
+  halfWidth: 0.6
+  frontLimit: 0.4
+  backLimit: 0.5
+  initialRecenterDuration: 1
 --- !u!1001 &791474059
 PrefabInstance:
   m_ObjectHideFlags: 0

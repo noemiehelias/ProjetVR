@@ -688,6 +688,7 @@ public static class HelicoSceneBuilder
             Object.DestroyImmediate(oldCockpit.gameObject);
         }
         GameObject cockpit = BuildCockpit(rigTransform, out BoxCollider hull, out TextMesh display, out GameObject rotorSound);
+        SetupCockpitFollow(cockpit, head);
 
         HelicopterFlight flight = GetOrAdd<HelicopterFlight>(rigTransform.gameObject);
         SerializedObject flightSo = new SerializedObject(flight);
@@ -717,6 +718,49 @@ public static class HelicoSceneBuilder
         {
             Debug.LogWarning("HelicoSceneBuilder : TunnelingEffect introuvable, la vignette de confort est inactive.");
         }
+    }
+
+    // Le cockpit suit le joueur s'il se déplace physiquement (sinon il sortirait de l'hélicoptère).
+    private static void SetupCockpitFollow(GameObject cockpit, Transform head)
+    {
+        CockpitFollowHead follow = GetOrAdd<CockpitFollowHead>(cockpit);
+        SerializedObject so = new SerializedObject(follow);
+        so.FindProperty("head").objectReferenceValue = head;
+        so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    [MenuItem("Outils/Hélico/Mettre à jour la scène (sans régénérer)")]
+    public static void ApplyUpdatesFromMenu()
+    {
+        ApplyUpdates();
+    }
+
+    // Ajoute les nouveaux composants à une scène déjà générée sans toucher au reste :
+    // les retouches faites à la main dans la scène sont conservées.
+    public static void ApplyUpdates()
+    {
+        Scene scene = SceneManager.GetActiveScene();
+        if (scene.path != ScenePath)
+        {
+            if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            {
+                return;
+            }
+            scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+        }
+
+        OVRCameraRig rig = Object.FindFirstObjectByType<OVRCameraRig>();
+        Transform cockpit = rig != null ? rig.transform.Find(CockpitName) : null;
+        if (cockpit == null)
+        {
+            Debug.LogError("HelicoSceneBuilder : Cockpit_Helico introuvable sous le Camera Rig. Utilise « Générer la scène hélicoptère ».");
+            return;
+        }
+
+        SetupCockpitFollow(cockpit.gameObject, FindDeep(rig.transform, "CenterEyeAnchor"));
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        Debug.Log("HelicoSceneBuilder : scène mise à jour (le cockpit suit le joueur).");
     }
 
     // Le rig d'interaction Meta contient une locomotion au sol (gravité, glissement, téléportation,

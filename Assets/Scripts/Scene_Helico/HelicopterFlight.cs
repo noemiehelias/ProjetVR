@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 // Déplacement libre en 3D façon hélicoptère, à placer sur le Camera Rig.
 //   Joystick gauche  : avancer / reculer / aller sur les côtés (dans la direction du regard, à l'horizontale)
-//   Joystick droit   : haut / bas = monter / descendre, gauche / droite = tourner par crans
+//   Joystick droit   : haut / bas = monter / descendre, gauche / droite = tourner (en continu)
 //   Gâchette (index) : turbo
 // Clavier (test dans l'éditeur) : ZQSD/WASD, Espace = monter, Shift gauche = descendre,
 //   flèches gauche/droite = tourner, Ctrl gauche = turbo.
@@ -30,10 +30,11 @@ public class HelicopterFlight : MonoBehaviour
     [SerializeField] private float deceleration = 14f;
     [SerializeField, Range(0f, 0.5f)] private float deadZone = 0.15f;
 
-    [Header("Rotation par crans")]
-    [SerializeField] private float snapTurnAngle = 45f;
-    [SerializeField, Range(0.1f, 1f)] private float snapTurnThreshold = 0.75f;
-    [SerializeField, Range(0f, 0.9f)] private float snapTurnReset = 0.35f;
+    [Header("Rotation")]
+    [Tooltip("Vitesse de rotation (degrés par seconde) avec le joystick droit poussé à fond.")]
+    [SerializeField] private float turnSpeed = 60f;
+    [Tooltip("Accélération de la rotation (degrés/s²) : la rotation démarre et s'arrête en douceur.")]
+    [SerializeField] private float turnAcceleration = 240f;
 
     [Header("Limites")]
     [Tooltip("Altitude minimale du plancher de l'hélicoptère (sécurité, le sol a aussi une collision).")]
@@ -49,13 +50,13 @@ public class HelicopterFlight : MonoBehaviour
     public Vector3 Velocity => velocity;
     public float Speed01 => Mathf.Clamp01(velocity.magnitude / (horizontalSpeed * boostMultiplier));
     public float Altitude => transform.position.y;
-    // Vaut 1 juste après un cran de rotation puis redescend à 0.
-    public float TurnImpulse { get; private set; }
+    // 0 = pas de rotation, 1 = rotation à pleine vitesse.
+    public float TurnRate01 => turnSpeed > 0f ? Mathf.Clamp01(Mathf.Abs(turnVelocity) / turnSpeed) : 0f;
 
     private const int MaxCollisionIterations = 4;
 
     private Vector3 velocity;
-    private bool snapTurnReady = true;
+    private float turnVelocity;
     private readonly RaycastHit[] hits = new RaycastHit[32];
     private readonly Collider[] overlaps = new Collider[32];
 
@@ -80,8 +81,7 @@ public class HelicopterFlight : MonoBehaviour
     public void ResetMotion()
     {
         velocity = Vector3.zero;
-        snapTurnReady = true;
-        TurnImpulse = 0f;
+        turnVelocity = 0f;
     }
 
     private void Update()
@@ -100,7 +100,7 @@ public class HelicopterFlight : MonoBehaviour
         move = Vector2.ClampMagnitude(move, 1f);
         rightStick = Vector2.ClampMagnitude(rightStick, 1f);
 
-        HandleSnapTurn(rightStick.x);
+        HandleTurn(rightStick.x, dt);
 
         // Direction horizontale du regard : l'hélicoptère reste à plat même si on regarde vers le bas.
         Vector3 forward = head.forward;
@@ -124,11 +124,19 @@ public class HelicopterFlight : MonoBehaviour
         float rate = targetVelocity.sqrMagnitude >= velocity.sqrMagnitude ? acceleration : deceleration;
         velocity = Vector3.MoveTowards(velocity, targetVelocity, rate * speedFactor * dt);
 
+        // Les limites de zone bloquent le mouvement AVANT les collisions : elles ne peuvent jamais
+        // pousser l'appareil dans un obstacle (ce que ferait une correction de position après coup).
         Depenetrate();
-        transform.position += MoveWithCollisions(velocity * dt);
-        ClampToLimits();
+        Vector3 delta = LimitToBounds(velocity * dt);
+        Vector3 before = transform.position;
+        transform.position += MoveWithCollisions(delta);
 
-        TurnImpulse = Mathf.MoveTowards(TurnImpulse, 0f, dt * 3f);
+        // Sécurité : si le déplacement finit malgré tout dans un obstacle impossible à quitter, on l'annule.
+        if (HasPenetration() && !Depenetrate())
+        {
+            transform.position = before;
+            velocity = Vector3.zero;
+        }
     }
 
     private void ReadInputs(out Vector2 move, out Vector2 rightStick, out bool boost)
@@ -152,18 +160,26 @@ public class HelicopterFlight : MonoBehaviour
 #endif
     }
 
-    // Rotation par crans autour de la tête du joueur (plus confortable qu'une rotation continue).
-    private void HandleSnapTurn(float input)
+    // Rotation continue autour de la tête du joueur, proportionnelle à la poussée du joystick,
+    // avec un démarrage et un arrêt progressifs. Si la queue ou le rotor n'ont pas la place
+    // de pivoter (coincés entre deux obstacles), la rotation est bloquée.
+    private void HandleTurn(float input, float dt)
     {
-        if (snapTurnReady && Mathf.Abs(input) >= snapTurnThreshold)
+        float targetTurn = ApplyAxisDeadZone(input) * turnSpeed;
+        turnVelocity = Mathf.MoveTowards(turnVelocity, targetTurn, turnAcceleration * dt);
+        if (Mathf.Abs(turnVelocity) <= 0.01f)
         {
-            transform.RotateAround(head.position, Vector3.up, Mathf.Sign(input) * snapTurnAngle);
-            snapTurnReady = false;
-            TurnImpulse = 1f;
+            return;
         }
-        else if (!snapTurnReady && Mathf.Abs(input) <= snapTurnReset)
+
+        Vector3 position = transform.position;
+        Quaternion rotation = transform.rotation;
+        transform.RotateAround(head.position, Vector3.up, turnVelocity * dt);
+
+        if (HasPenetration() && !Depenetrate())
         {
-            snapTurnReady = true;
+            transform.SetPositionAndRotation(position, rotation);
+            turnVelocity = 0f;
         }
     }
 
@@ -205,38 +221,79 @@ public class HelicopterFlight : MonoBehaviour
         return other == hull || other.transform.IsChildOf(transform);
     }
 
-    // Si l'hélicoptère se retrouve dans un obstacle (après une rotation par exemple), on l'en sort.
-    private void Depenetrate()
+    private const int DepenetrationPasses = 4;
+    private const float PenetrationTolerance = 0.01f;
+
+    // Si l'hélicoptère se retrouve dans un obstacle (joueur qui marche vers un mur, rotation...),
+    // on l'en sort. Plusieurs passes : sortir d'un obstacle peut faire entrer dans un autre.
+    // Renvoie false s'il reste coincé (pas de place).
+    private bool Depenetrate()
     {
         if (hull == null)
         {
-            return;
+            return true;
+        }
+
+        for (int pass = 0; pass < DepenetrationPasses; pass++)
+        {
+            bool moved = false;
+            GetHullPose(out Vector3 center, out Vector3 halfExtents, out Quaternion orientation);
+            int count = Physics.OverlapBoxNonAlloc(center, halfExtents, overlaps, orientation, ~0, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++)
+            {
+                Collider other = overlaps[i];
+                if (IsOwnCollider(other))
+                {
+                    continue;
+                }
+
+                Transform hullTransform = hull.transform;
+                if (Physics.ComputePenetration(
+                        hull, hullTransform.position, hullTransform.rotation,
+                        other, other.transform.position, other.transform.rotation,
+                        out Vector3 direction, out float distance) && distance > 0.001f)
+                {
+                    transform.position += direction * (distance + skinWidth);
+                    moved = true;
+                    float into = Vector3.Dot(velocity, direction);
+                    if (into < 0f)
+                    {
+                        velocity -= direction * into;
+                    }
+                }
+            }
+
+            if (!moved)
+            {
+                return true;
+            }
+        }
+        return !HasPenetration();
+    }
+
+    // Vrai si la boîte de l'hélicoptère est enfoncée dans un obstacle (au-delà d'1 cm).
+    private bool HasPenetration()
+    {
+        if (hull == null)
+        {
+            return false;
         }
 
         GetHullPose(out Vector3 center, out Vector3 halfExtents, out Quaternion orientation);
         int count = Physics.OverlapBoxNonAlloc(center, halfExtents, overlaps, orientation, ~0, QueryTriggerInteraction.Ignore);
+        Transform hullTransform = hull.transform;
         for (int i = 0; i < count; i++)
         {
             Collider other = overlaps[i];
-            if (IsOwnCollider(other))
-            {
-                continue;
-            }
-
-            Transform hullTransform = hull.transform;
-            if (Physics.ComputePenetration(
+            if (!IsOwnCollider(other) && Physics.ComputePenetration(
                     hull, hullTransform.position, hullTransform.rotation,
                     other, other.transform.position, other.transform.rotation,
-                    out Vector3 direction, out float distance))
+                    out _, out float distance) && distance > PenetrationTolerance)
             {
-                transform.position += direction * (distance + skinWidth);
-                float into = Vector3.Dot(velocity, direction);
-                if (into < 0f)
-                {
-                    velocity -= direction * into;
-                }
+                return true;
             }
         }
+        return false;
     }
 
     // Déplace la boîte de l'hélicoptère et glisse le long des obstacles rencontrés.
@@ -299,7 +356,9 @@ public class HelicopterFlight : MonoBehaviour
         return total;
     }
 
-    private void ClampToLimits()
+    // Réduit le déplacement prévu pour ne pas sortir de la zone de vol (ville + marge, plancher, plafond).
+    // Si l'appareil est déjà dehors (repoussé par un obstacle), il peut revenir mais pas s'éloigner.
+    private Vector3 LimitToBounds(Vector3 delta)
     {
         Vector3 position = transform.position;
 
@@ -308,26 +367,26 @@ public class HelicopterFlight : MonoBehaviour
             Bounds bounds = city.GroundBounds;
             Vector3 min = bounds.min - new Vector3(boundsMargin, 0f, boundsMargin);
             Vector3 max = bounds.max + new Vector3(boundsMargin, 0f, boundsMargin);
-            position.x = ClampAxis(position.x, min.x, max.x, ref velocity.x);
-            position.z = ClampAxis(position.z, min.z, max.z, ref velocity.z);
+            delta.x = LimitAxis(position.x, delta.x, min.x, max.x, ref velocity.x);
+            delta.z = LimitAxis(position.z, delta.z, min.z, max.z, ref velocity.z);
         }
 
-        position.y = ClampAxis(position.y, minAltitude, maxAltitude, ref velocity.y);
-        transform.position = position;
+        delta.y = LimitAxis(position.y, delta.y, minAltitude, maxAltitude, ref velocity.y);
+        return delta;
     }
 
-    private static float ClampAxis(float value, float min, float max, ref float speed)
+    private static float LimitAxis(float position, float delta, float min, float max, ref float speed)
     {
-        if (value < min)
-        {
-            speed = Mathf.Max(0f, speed);
-            return min;
-        }
-        if (value > max)
+        if (delta > 0f && position + delta > max)
         {
             speed = Mathf.Min(0f, speed);
-            return max;
+            return Mathf.Max(0f, max - position);
         }
-        return value;
+        if (delta < 0f && position + delta < min)
+        {
+            speed = Mathf.Max(0f, speed);
+            return Mathf.Min(0f, min - position);
+        }
+        return delta;
     }
 }
