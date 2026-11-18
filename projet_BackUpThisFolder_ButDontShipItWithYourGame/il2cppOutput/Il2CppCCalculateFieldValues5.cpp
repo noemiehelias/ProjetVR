@@ -3366,7 +3366,7 @@ struct U3CLoadSceneAsyncU3Ed__6_t16BFA8E789F9734DB57A4FA12AE179061D47BE63  : pub
 	SceneLoader_t4AA4E9B9DCFB244B9A7709872EF693F911726126* ___U3CU3E4__this;
 	AsyncOperation_tD2789250E4B098DEDA92B366A577E500A92D2D3C* ___U3CasyncLoadU3E5__2;
 };
-struct U3CFadeAndLoadU3Ed__8_t98B395912A1679B51FA3AF27A7A643919E706EF7  : public RuntimeObject
+struct U3CFadeAndLoadU3Ed__12_t4E0A2B3A470DD89476B0D70CF92BCA99737477D3  : public RuntimeObject
 {
 	int32_t ___U3CU3E1__state;
 	RuntimeObject* ___U3CU3E2__current;
@@ -21852,8 +21852,11 @@ struct SceneTransition_t51C8719E1B4349D317E1E63F456F22CDA2F3AD57  : public MonoB
 	Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___head;
 	OVRScreenFade_tCFBC0A69E92FF77827F6CF5095FBE7F4A338B774* ___screenFade;
 	float ___fadeDuration;
+	bool ___autoChange;
+	float ___autoChangeDelay;
 	Collider_t1CC3163924FCD6C4CC2E816373A929C1E3D55E76* ___zone;
 	bool ___hasTransitioned;
+	float ___timer;
 };
 struct SetDisplayRefresh_t1F83887BC4D7009A3C0A6C7404A6E972B75B5719  : public MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71
 {
@@ -28511,10 +28514,10 @@ IL2CPP_EXTERN_C const int32_t g_FieldOffsetTable16701[5] =
 	static_cast<int32_t>(offsetof(FourmisMovement_t0B229F5DAC1BEB2AA17D9B293294C3A2801D606D, ___speed)),static_cast<int32_t>(offsetof(FourmisMovement_t0B229F5DAC1BEB2AA17D9B293294C3A2801D606D, ___rotationSpeed)),static_cast<int32_t>(offsetof(FourmisMovement_t0B229F5DAC1BEB2AA17D9B293294C3A2801D606D, ___groundCollider)),static_cast<int32_t>(offsetof(FourmisMovement_t0B229F5DAC1BEB2AA17D9B293294C3A2801D606D, ___boundaryMargin)),static_cast<int32_t>(offsetof(FourmisMovement_t0B229F5DAC1BEB2AA17D9B293294C3A2801D606D, ___direction)),};
 IL2CPP_EXTERN_C const int32_t g_FieldOffsetTable16702[3] = 
 {
-	static_cast<int32_t>(offsetof(U3CFadeAndLoadU3Ed__8_t98B395912A1679B51FA3AF27A7A643919E706EF7, ___U3CU3E1__state)),static_cast<int32_t>(offsetof(U3CFadeAndLoadU3Ed__8_t98B395912A1679B51FA3AF27A7A643919E706EF7, ___U3CU3E2__current)),static_cast<int32_t>(offsetof(U3CFadeAndLoadU3Ed__8_t98B395912A1679B51FA3AF27A7A643919E706EF7, ___U3CU3E4__this)),};
-IL2CPP_EXTERN_C const int32_t g_FieldOffsetTable16703[6] = 
+	static_cast<int32_t>(offsetof(U3CFadeAndLoadU3Ed__12_t4E0A2B3A470DD89476B0D70CF92BCA99737477D3, ___U3CU3E1__state)),static_cast<int32_t>(offsetof(U3CFadeAndLoadU3Ed__12_t4E0A2B3A470DD89476B0D70CF92BCA99737477D3, ___U3CU3E2__current)),static_cast<int32_t>(offsetof(U3CFadeAndLoadU3Ed__12_t4E0A2B3A470DD89476B0D70CF92BCA99737477D3, ___U3CU3E4__this)),};
+IL2CPP_EXTERN_C const int32_t g_FieldOffsetTable16703[9] = 
 {
-	static_cast<int32_t>(offsetof(SceneTransition_t51C8719E1B4349D317E1E63F456F22CDA2F3AD57, ___nextSceneName)),static_cast<int32_t>(offsetof(SceneTransition_t51C8719E1B4349D317E1E63F456F22CDA2F3AD57, ___head)),static_cast<int32_t>(offsetof(SceneTransition_t51C8719E1B4349D317E1E63F456F22CDA2F3AD57, ___screenFade)),static_cast<int32_t>(offsetof(SceneTransition_t51C8719E1B4349D317E1E63F456F22CDA2F3AD57, ___fadeDuration)),static_cast<int32_t>(offsetof(SceneTransition_t51C8719E1B4349D317E1E63F456F22CDA2F3AD57, ___zone)),static_cast<int32_t>(offsetof(SceneTransition_t51C8719E1B4349D317E1E63F456F22CDA2F3AD57, ___hasTransitioned)),};
+	static_cast<int32_t>(offsetof(SceneTransition_t51C8719E1B4349D317E1E63F456F22CDA2F3AD57, ___nextSceneName)),static_cast<int32_t>(offsetof(SceneTransition_t51C8719E1B4349D317E1E63F456F22CDA2F3AD57, ___head)),static_cast<int32_t>(offsetof(SceneTransition_t51C8719E1B4349D317E1E63F456F22CDA2F3AD57, ___screenFade)),static_cast<int32_t>(offsetof(SceneTransition_t51C8719E1B4349D317E1E63F456F22CDA2F3AD57, ___fadeDuration)),static_cast<int32_t>(offsetof(SceneTransition_t51C8719E1B4349D317E1E63F456F22CDA2F3AD57, ___autoChange)),static_cast<int32_t>(offsetof(SceneTransition_t51C8719E1B4349D317E1E63F456F22CDA2F3AD57, ___autoChangeDelay)),static_cast<int32_t>(offsetof(SceneTransition_t51C8719E1B4349D317E1E63F456F22CDA2F3AD57, ___zone)),static_cast<int32_t>(offsetof(SceneTransition_t51C8719E1B4349D317E1E63F456F22CDA2F3AD57, ___hasTransitioned)),static_cast<int32_t>(offsetof(SceneTransition_t51C8719E1B4349D317E1E63F456F22CDA2F3AD57, ___timer)),};
 IL2CPP_EXTERN_C const int32_t g_FieldOffsetTable16704[3] = 
 {
 	static_cast<int32_t>(offsetof(PlanetOrbit_t062776E9C94E6FCD713B6A257D9974D1B63F7AF0, ___orbitPeriodInHours)),static_cast<int32_t>(offsetof(PlanetOrbit_t062776E9C94E6FCD713B6A257D9974D1B63F7AF0, ___timeScale)),static_cast<int32_t>(offsetof(PlanetOrbit_t062776E9C94E6FCD713B6A257D9974D1B63F7AF0, ____degreesPerSecond)),};

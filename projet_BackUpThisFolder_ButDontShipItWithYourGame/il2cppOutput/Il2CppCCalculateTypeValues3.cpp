@@ -2341,7 +2341,7 @@ struct U3CUpdateVolumeU3Ed__5_tA991B9FAD80F0040599282078C97B14AA0A8A419  : publi
 	RuntimeObject* ___U3CU3E2__current;
 	RoomMeshController_tA0C279B8E96727A8DCBEEC747B56E8CAC13D4B07* ___U3CU3E4__this;
 };
-struct U3CFadeAndLoadU3Ed__8_t98B395912A1679B51FA3AF27A7A643919E706EF7  : public RuntimeObject
+struct U3CFadeAndLoadU3Ed__12_t4E0A2B3A470DD89476B0D70CF92BCA99737477D3  : public RuntimeObject
 {
 	int32_t ___U3CU3E1__state;
 	RuntimeObject* ___U3CU3E2__current;
@@ -13627,8 +13627,11 @@ struct SceneTransition_t51C8719E1B4349D317E1E63F456F22CDA2F3AD57  : public MonoB
 	Transform_tB27202C6F4E36D225EE28A13E4D662BF99785DB1* ___head;
 	OVRScreenFade_tCFBC0A69E92FF77827F6CF5095FBE7F4A338B774* ___screenFade;
 	float ___fadeDuration;
+	bool ___autoChange;
+	float ___autoChangeDelay;
 	Collider_t1CC3163924FCD6C4CC2E816373A929C1E3D55E76* ___zone;
 	bool ___hasTransitioned;
+	float ___timer;
 };
 struct SetDisplayRefresh_t1F83887BC4D7009A3C0A6C7404A6E972B75B5719  : public MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71
 {
@@ -16139,7 +16142,7 @@ const Il2CppTypeDefinitionSizes g_typeDefinitionSize16700 = { sizeof(U3CModuleU3
 IL2CPP_EXTERN_C_CONST Il2CppTypeDefinitionSizes g_typeDefinitionSize16701;
 const Il2CppTypeDefinitionSizes g_typeDefinitionSize16701 = { sizeof(FourmisMovement_t0B229F5DAC1BEB2AA17D9B293294C3A2801D606D), -1, 0, 0 };
 IL2CPP_EXTERN_C_CONST Il2CppTypeDefinitionSizes g_typeDefinitionSize16702;
-const Il2CppTypeDefinitionSizes g_typeDefinitionSize16702 = { sizeof(U3CFadeAndLoadU3Ed__8_t98B395912A1679B51FA3AF27A7A643919E706EF7), -1, 0, 0 };
+const Il2CppTypeDefinitionSizes g_typeDefinitionSize16702 = { sizeof(U3CFadeAndLoadU3Ed__12_t4E0A2B3A470DD89476B0D70CF92BCA99737477D3), -1, 0, 0 };
 IL2CPP_EXTERN_C_CONST Il2CppTypeDefinitionSizes g_typeDefinitionSize16703;
 const Il2CppTypeDefinitionSizes g_typeDefinitionSize16703 = { sizeof(SceneTransition_t51C8719E1B4349D317E1E63F456F22CDA2F3AD57), -1, 0, 0 };
 IL2CPP_EXTERN_C_CONST Il2CppTypeDefinitionSizes g_typeDefinitionSize16704;

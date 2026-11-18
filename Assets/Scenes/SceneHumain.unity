@@ -3184,6 +3184,78 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 22cdb3cdff57342409a71229e670a7ca, type: 3}
+--- !u!1 &792431391
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 792431394}
+  - component: {fileID: 792431393}
+  - component: {fileID: 792431392}
+  m_Layer: 0
+  m_Name: Transition_To_Helico
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &792431392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 792431391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46e7a33a11af529438534f5ec524ebb7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneTransition
+  nextSceneName: SceneHelico
+  head: {fileID: 0}
+  screenFade: {fileID: 0}
+  fadeDuration: 0.6
+  autoChange: 1
+  autoChangeDelay: 60
+--- !u!65 &792431393
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 792431391}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4, y: 3, z: 2}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &792431394
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 792431391}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.76521003, z: -0, w: 0.6437808}
+  m_LocalPosition: {x: 20.25, y: 1, z: -15.61}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 99.851, z: 0}
 --- !u!1001 &802099199
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4023,7 +4095,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1975352452680408700, guid: 6bbab6f92be25b9409104dced0bcdadc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.27000004
+      value: 1.35
       objectReference: {fileID: 0}
     - target: {fileID: 1975352452680408700, guid: 6bbab6f92be25b9409104dced0bcdadc, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4066,8 +4138,38 @@ PrefabInstance:
     - {fileID: 8612705982923561668, guid: 6bbab6f92be25b9409104dced0bcdadc, type: 3}
     - {fileID: 3857988696296220237, guid: 6bbab6f92be25b9409104dced0bcdadc, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2732809258667858591, guid: 6bbab6f92be25b9409104dced0bcdadc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 986752291}
   m_SourcePrefab: {fileID: 100100000, guid: 6bbab6f92be25b9409104dced0bcdadc, type: 3}
+--- !u!1 &986752290 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2732809258667858591, guid: 6bbab6f92be25b9409104dced0bcdadc, type: 3}
+  m_PrefabInstance: {fileID: 986752289}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &986752291
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 986752290}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 0}
 --- !u!1001 &993986768
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7175,7 +7277,7 @@ Transform:
   m_GameObject: {fileID: 1805721272}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -6.2, y: 2, z: -20.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -8830,3 +8932,4 @@ SceneRoots:
   - {fileID: 1766514083}
   - {fileID: 986752289}
   - {fileID: 1401929493}
+  - {fileID: 792431394}

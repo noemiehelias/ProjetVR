@@ -32,6 +32,7 @@
             "name": "NavMeshSettings",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -51,6 +52,7 @@
             "name": "AnimationClip",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -61,6 +63,7 @@
             "name": "Animator",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -71,6 +74,7 @@
             "name": "AnimatorController",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -87,6 +91,7 @@
             "name": "Avatar",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -97,6 +102,7 @@
             "name": "Behaviour",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -119,6 +125,7 @@
             "name": "PositionConstraint",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -151,6 +158,7 @@
             "name": "AudioBehaviour",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -161,6 +169,7 @@
             "name": "AudioClip",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -171,6 +180,7 @@
             "name": "AudioListener",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -187,6 +197,7 @@
             "name": "AudioResource",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -197,6 +208,7 @@
             "name": "AudioSource",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -230,6 +242,7 @@
             "name": "Camera",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -254,6 +267,7 @@
             "name": "Cubemap",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -276,6 +290,7 @@
             "name": "EditorExtension",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -292,6 +307,7 @@
             "name": "GameObject",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -318,7 +334,9 @@
           },
           {
             "name": "LODGroup",
-            "scenes": [],
+            "scenes": [
+              "Assets/Scenes/SceneHelico.unity"
+            ],
             "dependencyType": 0,
             "icon": null
           },
@@ -326,6 +344,7 @@
             "name": "LevelGameManager",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -336,6 +355,7 @@
             "name": "Light",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -364,6 +384,7 @@
             "name": "LightmapSettings",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -386,6 +407,7 @@
             "name": "Material",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -396,6 +418,7 @@
             "name": "Mesh",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -406,6 +429,7 @@
             "name": "MeshFilter",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -416,6 +440,7 @@
             "name": "MeshRenderer",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -426,6 +451,7 @@
             "name": "MonoBehaviour",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -442,6 +468,7 @@
             "name": "MonoScript",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -452,6 +479,7 @@
             "name": "NamedObject",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -506,6 +534,7 @@
             "name": "RenderSettings",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -542,6 +571,7 @@
             "name": "Shader",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -558,6 +588,7 @@
             "name": "SkinnedMeshRenderer",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -574,6 +605,7 @@
             "name": "SortingGroup",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -1123,6 +1155,7 @@
             "name": "BoxCollider",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -1133,6 +1166,7 @@
             "name": "CapsuleCollider",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -1195,6 +1229,7 @@
             "name": "Rigidbody",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -1205,6 +1240,7 @@
             "name": "SphereCollider",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity",
               "Assets/Scenes/SceneSouris.unity"
             ],
@@ -1624,6 +1660,7 @@
             "name": "Font",
             "scenes": [
               "Assets/Scenes/SceneFourmis.unity",
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity"
             ],
             "dependencyType": 0,
@@ -1632,6 +1669,7 @@
           {
             "name": "TextMesh",
             "scenes": [
+              "Assets/Scenes/SceneHelico.unity",
               "Assets/Scenes/SceneHumain.unity"
             ],
             "dependencyType": 0,
