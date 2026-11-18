@@ -14,6 +14,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SceneSouris.unity
     guid: 565d272e85b53bb4183c3388a9a0e4f4
+  - enabled: 1
+    path: Assets/Scenes/SceneHumain.unity
+    guid: cf3cadb9fbad0b04192700491645ca25
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 5b3bdf4787926cf4db96af6d8d436a32, type: 2}
