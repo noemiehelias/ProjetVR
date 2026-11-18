@@ -1528,6 +1528,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4037560171709189359, guid: 4c683c5c10457a844867fcf228095caa, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d95a85eabd31ab04f8e34af14f464c3f, type: 2}
     - target: {fileID: 7484847004782491509, guid: 4c683c5c10457a844867fcf228095caa, type: 3}
       propertyPath: m_Name
       value: Neptune
@@ -1597,6 +1601,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1314158603424167128, guid: 3aaacdbb1a811584d960a14d5a03d4fe, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ae297437e4c552243a4df714ab2bf508, type: 2}
+    - target: {fileID: 7404322439089162878, guid: 3aaacdbb1a811584d960a14d5a03d4fe, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c4bf587b0c70d834d923ddf3b2cf9166, type: 2}
     - target: {fileID: 7813966729415491801, guid: 3aaacdbb1a811584d960a14d5a03d4fe, type: 3}
       propertyPath: m_Name
       value: Saturne
@@ -1618,6 +1630,10 @@ PrefabInstance:
       propertyPath: timeScale
       value: 1000
       objectReference: {fileID: 0}
+    - target: {fileID: 2994036779719726641, guid: 7a5cac2727dac8f4baefc26218862125, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 85240e987ebf72d4987eb4cced5fa8b4, type: 2}
     - target: {fileID: 4047950177154859001, guid: 7a5cac2727dac8f4baefc26218862125, type: 3}
       propertyPath: m_Name
       value: Venus
@@ -1716,6 +1732,10 @@ PrefabInstance:
       propertyPath: timeScale
       value: 1000
       objectReference: {fileID: 0}
+    - target: {fileID: 6362946755024759482, guid: d0e7de02b5590cf42b353520ce9fe648, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ebed62f90944246459c0d42563d11485, type: 2}
     - target: {fileID: 7328620970615101778, guid: d0e7de02b5590cf42b353520ce9fe648, type: 3}
       propertyPath: timeScale
       value: 1000
@@ -1793,6 +1813,10 @@ PrefabInstance:
       propertyPath: timeScale
       value: 1000
       objectReference: {fileID: 0}
+    - target: {fileID: 1907849090071028939, guid: 9097e9ede35bfd148bf160f58541c7d7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2428d1f34e850404d929653306f2a06d, type: 2}
     - target: {fileID: 2028697170891926796, guid: 9097e9ede35bfd148bf160f58541c7d7, type: 3}
       propertyPath: timeScale
       value: 1000
@@ -1964,6 +1988,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6082779100046487179, guid: 01a39c44f8b27b241bdfbdf87df0045a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b34ef3aee77b3c849a5515a124bfa8e8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2033,6 +2061,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Jupiter
       objectReference: {fileID: 0}
+    - target: {fileID: 7658843504968019288, guid: 819fe3ca51c661f4786df2e7e022ecb8, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: fa63b5bd7e0fa0b45a08bf74ac4205a7, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2102,6 +2134,10 @@ PrefabInstance:
       propertyPath: timeScale
       value: 1000
       objectReference: {fileID: 0}
+    - target: {fileID: 3759610488468500527, guid: 3e0454673deb8534e946a1c37c7eb7bf, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1aef184d850d8eb45b07d60d6f1436be, type: 2}
     - target: {fileID: 3872091534871075290, guid: 3e0454673deb8534e946a1c37c7eb7bf, type: 3}
       propertyPath: m_Name
       value: Mercure
@@ -2123,6 +2159,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3338108840595403122, guid: e122da574917c0844993ca972a22ace0, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 32a6dac4401a1694a8d75909ac64b695, type: 2}
     - target: {fileID: 4071348169407047490, guid: e122da574917c0844993ca972a22ace0, type: 3}
       propertyPath: m_LocalScale.x
       value: 1407.4637
