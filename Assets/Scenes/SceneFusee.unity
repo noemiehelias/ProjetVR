@@ -1165,6 +1165,9 @@ GameObject:
   - component: {fileID: 2089677217}
   - component: {fileID: 2089677222}
   - component: {fileID: 2089677223}
+  - component: {fileID: 2089677224}
+  - component: {fileID: 2089677225}
+  - component: {fileID: 2089677226}
   m_Layer: 0
   m_Name: '[BuildingBlock] Camera Rig'
   m_TagString: Untagged
@@ -1349,8 +1352,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpaceFlight
   playerEyes: {fileID: 769419155}
-  speed: 50
-  boostMultiplier: 5
+  speed: 20
+  ascendDescendSpeed: 10
+  boostMultiplier: 3
+  accelerationSmoothness: 3
 --- !u!82 &2089677223
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1448,6 +1453,77 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!54 &2089677224
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2089677216}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 1
+  m_Constraints: 112
+  m_CollisionDetection: 0
+--- !u!136 &2089677225
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2089677216}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1.8
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!114 &2089677226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2089677216}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb650f1ad8bb1784dad1dc59298d8278, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VignetteController
+  playerCamera: {fileID: 769419155}
+  spaceFlight: {fileID: 2089677222}
+  vignetteMaterial: {fileID: 2100000, guid: 4deb98f98b97ab343a241061604560b6, type: 2}
+  maxAlpha: 0.75
+  fadeSpeed: 5
+  quadDistance: 1.2
+  quadSize: 3.2
+  clearRadius: 0.45
+  forceShow: 0
 --- !u!4 &577048278479942581 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 52652632905133235, guid: 819fe3ca51c661f4786df2e7e022ecb8, type: 3}

@@ -1,28 +1,62 @@
 using UnityEngine;
-// Test
+//Test.
 public class SpaceFlight : MonoBehaviour
 {
-    public Transform playerEyes;
-    public float speed = 50f;
-    public float boostMultiplier = 5f;
+    [SerializeField] Transform playerEyes;
+    [SerializeField] float speed = 30f;
+    [SerializeField] float ascendDescendSpeed = 20f;
+    [SerializeField] float boostMultiplier = 3f;
+    [SerializeField] float accelerationSmoothness = 3f;
+
+    private Rigidbody _rb;
+    private Vector2 _leftStick;
+    private Vector2 _rightStick;
+    private bool _isBoosting;
+    public bool IsBoosting => _isBoosting;
+
+    void Start()
+    {
+        _rb = GetComponent<Rigidbody>();
+        if (_rb != null)
+        {
+            _rb.useGravity = false;
+            _rb.constraints = RigidbodyConstraints.FreezeRotation;
+            _rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+        }
+    }
 
     void Update()
     {
-        // Lecture directe du joystick gauche via l'API Oculus
-        Vector2 input = OVRInput.Get(OVRInput.Axis2D.PrimaryThumbstick);
+        if (playerEyes == null) return;
 
-        // Gâchette droite pour le boost
-        bool boost = OVRInput.Get(OVRInput.Button.PrimaryIndexTrigger);
+        // Lecture des joysticks.
+        _leftStick = OVRInput.Get(OVRInput.Axis2D.PrimaryThumbstick);
+        _rightStick = OVRInput.Get(OVRInput.Axis2D.SecondaryThumbstick);
+        _isBoosting = OVRInput.Get(OVRInput.Button.PrimaryIndexTrigger);
+    }
 
-        if (input.magnitude > 0.1f)
+    void FixedUpdate()
+    {
+        if (playerEyes == null || _rb == null) return;
+
+        Vector3 horizontalDir = (playerEyes.forward * _leftStick.y) + (playerEyes.right * _leftStick.x);
+        Vector3 verticalDir = Vector3.up * _rightStick.y;
+        Vector3 finalDirection = horizontalDir + verticalDir;
+        Vector3 targetVelocity = Vector3.zero;
+
+        if (finalDirection.magnitude > 0.1f)
         {
-            // Direction : on avance dans le sens du regard + le côté du joystick
-            Vector3 direction = playerEyes.forward * input.y + playerEyes.right * input.x;
+            float currentSpeed = _isBoosting ? speed * boostMultiplier : speed;
 
-            float currentSpeed = boost ? speed * boostMultiplier : speed;
+            // Si on utilise uniquement le joystick droit.
+            if (Mathf.Abs(_rightStick.y) > 0.1f && Mathf.Abs(_leftStick.magnitude) < 0.1f)
+            {
+                currentSpeed = ascendDescendSpeed;
+            }
 
-            // Déplacer le Rig
-            transform.position += direction.normalized * currentSpeed * Time.deltaTime;
+            targetVelocity = finalDirection.normalized * currentSpeed;
         }
+
+        _rb.linearVelocity = Vector3.Lerp(_rb.linearVelocity, targetVelocity, Time.fixedDeltaTime * accelerationSmoothness);
     }
 }
