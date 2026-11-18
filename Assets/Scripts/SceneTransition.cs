@@ -6,12 +6,17 @@ using UnityEngine.SceneManagement;
 public class SceneTransition : MonoBehaviour
 {
     [SerializeField] private string nextSceneName;
-    [SerializeField] private Transform head;          // optionnel : CenterEyeAnchor
+    [SerializeField] private Transform head;           // optionnel : CenterEyeAnchor
     [SerializeField] private OVRScreenFade screenFade; // optionnel : auto-détecté
     [SerializeField] private float fadeDuration = 1f;
 
+    [Header("Changement automatique")]
+    [SerializeField] private bool autoChange = true;
+    [SerializeField] private float autoChangeDelay = 60f; // secondes
+
     private Collider zone;
     private bool hasTransitioned = false;
+    private float timer = 0f;
 
     private void Awake()
     {
@@ -26,16 +31,33 @@ public class SceneTransition : MonoBehaviour
 
     private void Update()
     {
-        if (hasTransitioned || head == null)
+        if (hasTransitioned)
+            return;
+
+        // 1) Changement automatique après le délai
+        if (autoChange)
+        {
+            timer += Time.deltaTime;
+            if (timer >= autoChangeDelay)
+            {
+                StartTransition();
+                return;
+            }
+        }
+
+        // 2) Changement si la tête entre dans la zone
+        if (head == null)
             return;
 
         Vector3 p = head.position;
-
         if ((zone.ClosestPoint(p) - p).sqrMagnitude < 0.0001f)
-        {
-            hasTransitioned = true;
-            StartCoroutine(FadeAndLoad());
-        }
+            StartTransition();
+    }
+
+    private void StartTransition()
+    {
+        hasTransitioned = true;
+        StartCoroutine(FadeAndLoad());
     }
 
     private IEnumerator FadeAndLoad()
