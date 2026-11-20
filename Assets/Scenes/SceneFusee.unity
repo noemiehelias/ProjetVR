@@ -920,6 +920,8 @@ MonoBehaviour:
   head: {fileID: 769419155}
   screenFade: {fileID: 769419156}
   fadeDuration: 1
+  autoChange: 1
+  autoChangeDelay: 60
 --- !u!1001 &1865583202
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1456,7 +1458,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: ad403fe5cb1141c4db962f01954ad170, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.5
+  m_Volume: 0.25
   m_Pitch: 1
   Loop: 0
   Mute: 0
