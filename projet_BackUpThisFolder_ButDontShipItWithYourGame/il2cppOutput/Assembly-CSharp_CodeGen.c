@@ -7,6 +7,8 @@
 
 
 
+extern void ClampAboveGround_LateUpdate_m406B185781AA5BB9D4CC0ECAE02507D6BC511C5E (void);
+extern void ClampAboveGround__ctor_m6DECADA9F2C410BB7A60AAA1318192AC1DEDAE44 (void);
 extern void FourmisMovement_Start_m247556F5FFBC4A43C055AB36E561D8BCD12A3FAF (void);
 extern void FourmisMovement_Update_mC43BFB1E81F99E78108437A9BC2C7FCC52BDDA8D (void);
 extern void FourmisMovement__ctor_m8748D6CF5503CC3DD874944136DC80F4666DEAE2 (void);
@@ -222,8 +224,10 @@ extern void RenderTextureUtility_GetTemporaryRenderTexture_m66CB8E7C4B3325A02F74
 extern void RenderTextureUtility_ReleaseTemporaryRenderTexture_mDA9BF5AFCFA6DBC3D4BB5B0D106AFCECB569381C (void);
 extern void RenderTextureUtility_ReleaseAllTemporaryRenderTextures_m9F48ED0CDCB6772766E14AC5BFE8FD44AECEFC9D (void);
 extern void RenderTextureUtility__ctor_m7DB5FC2CFB577C005D15DF8D8E0F7DA770523E38 (void);
-static Il2CppMethodPointer s_methodPointers[221] = 
+static Il2CppMethodPointer s_methodPointers[223] = 
 {
+	ClampAboveGround_LateUpdate_m406B185781AA5BB9D4CC0ECAE02507D6BC511C5E,
+	ClampAboveGround__ctor_m6DECADA9F2C410BB7A60AAA1318192AC1DEDAE44,
 	FourmisMovement_Start_m247556F5FFBC4A43C055AB36E561D8BCD12A3FAF,
 	FourmisMovement_Update_mC43BFB1E81F99E78108437A9BC2C7FCC52BDDA8D,
 	FourmisMovement__ctor_m8748D6CF5503CC3DD874944136DC80F4666DEAE2,
@@ -449,10 +453,12 @@ static Il2CppMethodPointer s_methodPointers[221] =
 extern void TemporalSettings_UseTemporal_m104174CD3C72D587B910CC78739167BE15E6FA0B_AdjustorThunk (void);
 static Il2CppTokenAdjustorThunkPair s_adjustorThunks[1] = 
 {
-	{ 0x060000D3, TemporalSettings_UseTemporal_m104174CD3C72D587B910CC78739167BE15E6FA0B_AdjustorThunk },
+	{ 0x060000D5, TemporalSettings_UseTemporal_m104174CD3C72D587B910CC78739167BE15E6FA0B_AdjustorThunk },
 };
-static const int32_t s_InvokerIndices[221] = 
+static const int32_t s_InvokerIndices[223] = 
 {
+	21445,
+	21445,
 	21445,
 	21445,
 	21445,
@@ -679,7 +685,7 @@ IL2CPP_EXTERN_C const Il2CppCodeGenModule g_AssemblyU2DCSharp_CodeGenModule;
 const Il2CppCodeGenModule g_AssemblyU2DCSharp_CodeGenModule = 
 {
 	"Assembly-CSharp.dll",
-	221,
+	223,
 	s_methodPointers,
 	1,
 	s_adjustorThunks,
