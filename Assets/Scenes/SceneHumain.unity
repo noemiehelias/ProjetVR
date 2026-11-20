@@ -2585,9 +2585,9 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!114 &575229047
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2833,7 +2833,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b81efdf39764ff040bbd9a80018dbeb9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.2199998
+      value: -2.28
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b81efdf39764ff040bbd9a80018dbeb9, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2841,7 +2841,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b81efdf39764ff040bbd9a80018dbeb9, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.8600006
+      value: -8.04
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b81efdf39764ff040bbd9a80018dbeb9, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3950,9 +3950,9 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!114 &898398903
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5684,9 +5684,9 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!114 &1435093938
 MonoBehaviour:
   m_ObjectHideFlags: 0
