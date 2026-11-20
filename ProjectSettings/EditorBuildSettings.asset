@@ -20,6 +20,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SceneHelico.unity
     guid: 739a0f1ba999c9947aeff8f18ed0209b
+  - enabled: 1
+    path: Assets/Scenes/SceneFusee.unity
+    guid: 8e5a3a7aed29df540b592f3b9468f1ed
+  - enabled: 1
+    path: Assets/Scenes/EndCredits.unity
+    guid: 63e56609a84b802428a7ae382dd9e19e
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 5b3bdf4787926cf4db96af6d8d436a32, type: 2}
