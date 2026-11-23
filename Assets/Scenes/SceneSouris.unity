@@ -689,7 +689,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!64 &21891669
 MeshCollider:
@@ -2384,7 +2383,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!64 &97577849
 MeshCollider:
@@ -4852,7 +4850,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!64 &216340832
 MeshCollider:
@@ -9088,7 +9085,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!64 &388743242
 MeshCollider:
@@ -10028,7 +10024,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!64 &435948443
 MeshCollider:
@@ -13052,7 +13047,6 @@ GameObject:
   - component: {fileID: 575866855}
   - component: {fileID: 575866853}
   - component: {fileID: 575866854}
-  - component: {fileID: 575866857}
   - component: {fileID: 575866858}
   m_Layer: 0
   m_Name: CenterEyeAnchor
@@ -13179,22 +13173,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1451140329}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &575866857
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 575866852}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df8e1d778abf442e4bec449c360e9e1c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Oculus.VR::OVRScreenFade
-  fadeTime: 1
-  fadeColor: {r: 0.01, g: 0.01, b: 0.01, a: 1}
-  fadeOnStart: 1
-  renderQueue: 5000
 --- !u!114 &575866858
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13411,7 +13389,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!64 &579426235
 MeshCollider:
@@ -15780,7 +15757,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!64 &675443107
 MeshCollider:
@@ -16531,7 +16507,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!95 &701801238
 Animator:
@@ -20399,7 +20374,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!64 &830087988
 MeshCollider:
@@ -24457,7 +24431,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!64 &983917296
 MeshCollider:
@@ -25310,7 +25283,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!64 &1010199266
 MeshCollider:
@@ -27716,7 +27688,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!64 &1127489112
 MeshCollider:
@@ -33026,7 +32997,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!64 &1320075221
 MeshCollider:
@@ -39588,7 +39558,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!64 &1586966108
 MeshCollider:
@@ -41507,7 +41476,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!95 &1693788817
 Animator:
@@ -42362,7 +42330,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!64 &1731071210
 MeshCollider:
@@ -42586,7 +42553,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!64 &1740194637
 MeshCollider:
@@ -43900,7 +43866,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!64 &1782319555
 MeshCollider:
@@ -46565,7 +46530,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!95 &1890172309
 Animator:
@@ -46954,7 +46918,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!64 &1894104385
 MeshCollider:
@@ -48982,7 +48945,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!64 &1938511542
 MeshCollider:
@@ -49876,7 +49838,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!64 &1968618747
 MeshCollider:
@@ -53929,7 +53890,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!64 &2116555323
 MeshCollider:
@@ -54491,7 +54451,6 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
-  groundOffset: -0.65
   rayHeight: 50
 --- !u!95 &2136474250
 Animator:

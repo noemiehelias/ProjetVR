@@ -15,6 +15,12 @@ public class FourmisMovement : MonoBehaviour
     [Tooltip("Hauteur au-dessus de la fourmi d'où part le rayon vers le sol")]
     [SerializeField] private float rayHeight = 50f;
 
+    [Header("Obstacles")]
+    [Tooltip("Combien de secondes à l'avance la fourmi regarde devant elle")]
+    [SerializeField] private float lookAheadTime = 0.5f;
+    [Tooltip("Calques considérés comme obstacles (par défaut : tout)")]
+    [SerializeField] private LayerMask obstacleLayers = ~0;
+
     private Vector3 direction;
     private float pivotToFeet; // distance entre le pivot et le bas du modèle
 
@@ -64,6 +70,54 @@ public class FourmisMovement : MonoBehaviour
         }
     }
 
+    // Y a-t-il un obstacle (roche, plante, souris...) devant la fourmi dans cette direction ?
+    private bool IsBlocked(Vector3 dir, out RaycastHit obstacle)
+    {
+        float radius = Mathf.Max(pivotToFeet * 0.5f, 0.01f);   // à peu près la largeur du corps
+        float distance = speed * lookAheadTime + radius;
+        // Le rayon part du pivot (dans le corps) mais reculé, pour détecter même un obstacle déjà très proche
+        Vector3 origin = transform.position - dir * radius;
+
+        RaycastHit[] hits = Physics.SphereCastAll(origin, radius, dir, distance + radius,
+                                                  obstacleLayers, QueryTriggerInteraction.Ignore);
+        System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
+        foreach (RaycastHit h in hits)
+        {
+            if (h.collider == groundCollider) continue;                          // le sol
+            if (h.collider.transform.IsChildOf(transform)) continue;             // elle-même
+            if (h.collider.GetComponentInParent<FourmisMovement>() != null) continue; // les autres fourmis
+            if (h.distance <= 0f) continue;                                      // déjà à l'intérieur : on laisse sortir
+            obstacle = h;
+            return true;
+        }
+        obstacle = default;
+        return false;
+    }
+
+    // Choisit une nouvelle direction libre en s'écartant de l'obstacle
+    private void AvoidObstacle(RaycastHit obstacle)
+    {
+        // D'abord : "rebondir" sur la surface de l'obstacle, avec un peu d'aléatoire
+        Vector3 normal = Vector3.ProjectOnPlane(obstacle.normal, Vector3.up).normalized;
+        Vector3 bounce = normal == Vector3.zero ? -direction : Vector3.Reflect(direction, normal);
+        bounce = Quaternion.Euler(0, Random.Range(-30f, 30f), 0) * bounce;
+
+        // Puis on essaie d'autres angles si ce n'est pas libre
+        float side = Random.value < 0.5f ? 1f : -1f;
+        float[] angles = { 0f, 45f, -45f, 90f, -90f, 135f, -135f, 180f };
+        foreach (float a in angles)
+        {
+            Vector3 candidate = Quaternion.Euler(0, a * side, 0) * bounce;
+            candidate = Vector3.ProjectOnPlane(candidate, Vector3.up).normalized;
+            if (!IsBlocked(candidate, out _))
+            {
+                direction = candidate;
+                return;
+            }
+        }
+        direction = -direction; // complètement entourée : demi-tour
+    }
+
     void Update()
     {
         Bounds bounds = groundCollider.bounds;
@@ -93,6 +147,10 @@ public class FourmisMovement : MonoBehaviour
 
             direction = Quaternion.Euler(0, angle, 0) * inward;
         }
+
+        // Contourner les obstacles devant elle
+        if (IsBlocked(direction, out RaycastHit obstacle))
+            AvoidObstacle(obstacle);
 
         // Orienter progressivement la fourmi
         Quaternion targetRotation = Quaternion.LookRotation(direction);
