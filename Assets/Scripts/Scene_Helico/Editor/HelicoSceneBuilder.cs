@@ -782,7 +782,7 @@ public static class HelicoSceneBuilder
         {
             AssetDatabase.SaveAssetIfDirty(asset);
         }
-        Debug.Log("HelicoSceneBuilder : scène mise à jour (cockpit qui suit le joueur, fusée et transition).");
+        Debug.Log("HelicoSceneBuilder : scène mise à jour (cockpit qui suit le joueur, fusée, transition et indications).");
     }
 
     // ------------------------------------------------------------------ Fusée et transition
@@ -896,7 +896,120 @@ public static class HelicoSceneBuilder
         transitionSo.FindProperty("autoChangeDelay").floatValue = SceneDuration;
         transitionSo.ApplyModifiedPropertiesWithoutUndo();
 
+        SetupGuidance(head, rocket.transform, transition);
+
         Debug.Log($"HelicoSceneBuilder : fusée posée sur {tallest.name} (toit à {roofBounds.max.y:0} m, fusée de {rocketBounds.size.y:0} m).");
+    }
+
+    // ------------------------------------------------------------------ Indications vers la fusée
+
+    private const string IndicatorName = "Indicateur_Fusee";
+    private const string ModelsDir = "Assets/Models/Scene_Helico";
+    private static readonly Color IndicatorColor = new Color(1f, 0.55f, 0.1f);
+    private const string HelpText =
+        "Objectif : la fusée sur\nle plus haut gratte-ciel\n\nJoystick gauche : avancer\nJoystick droit : monter, descendre\n   et tourner\nGâchette : turbo";
+
+    // Flèche au bord de la vue (enfant de la caméra) + distance et compte à rebours au tableau de bord.
+    private static void SetupGuidance(Transform head, Transform rocket, SceneTransition transition)
+    {
+        // Tableau de bord : distance à la fusée, temps restant, objectif dans l'aide.
+        OVRCameraRig rig = head.GetComponentInParent<OVRCameraRig>();
+        Transform cockpit = rig != null ? rig.transform.Find(CockpitName) : null;
+        if (cockpit != null)
+        {
+            CockpitInstruments instruments = cockpit.GetComponent<CockpitInstruments>();
+            if (instruments != null)
+            {
+                SerializedObject so = new SerializedObject(instruments);
+                so.FindProperty("target").objectReferenceValue = rocket;
+                so.FindProperty("transition").objectReferenceValue = transition;
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+            Transform help = cockpit.Find("Aide");
+            TextMesh helpText = help != null ? help.GetComponent<TextMesh>() : null;
+            if (helpText != null)
+            {
+                SerializedObject so = new SerializedObject(helpText);
+                so.FindProperty("m_Text").stringValue = HelpText;
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+        }
+
+        // Flèche au bord du champ de vision.
+        Transform oldIndicator = head.Find(IndicatorName);
+        if (oldIndicator != null)
+        {
+            Object.DestroyImmediate(oldIndicator.gameObject);
+        }
+        GameObject indicator = new GameObject(IndicatorName);
+        indicator.transform.SetParent(head, false);
+
+        GameObject arrow = new GameObject("Fleche");
+        arrow.transform.SetParent(indicator.transform, false);
+        arrow.transform.localPosition = new Vector3(0f, 0f, 0.6f);
+        arrow.transform.localScale = Vector3.one * 0.08f;
+        arrow.AddComponent<MeshFilter>().sharedMesh = GetOrCreateArrowMesh();
+        MeshRenderer arrowRenderer = arrow.AddComponent<MeshRenderer>();
+        arrowRenderer.sharedMaterial = GetOrCreateUnlitMaterial("M_Helico_Fleche", IndicatorColor);
+        arrowRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        arrowRenderer.receiveShadows = false;
+
+        TextMesh label = CreateText("Distance", indicator.transform, new Vector3(0f, 0f, 0.6f), "Fusée\n0 m", 0.0018f, IndicatorColor);
+        label.alignment = TextAlignment.Center;
+
+        TargetIndicator targetIndicator = indicator.AddComponent<TargetIndicator>();
+        SerializedObject indicatorSo = new SerializedObject(targetIndicator);
+        indicatorSo.FindProperty("head").objectReferenceValue = head;
+        indicatorSo.FindProperty("target").objectReferenceValue = rocket;
+        indicatorSo.FindProperty("arrow").objectReferenceValue = arrow.transform;
+        indicatorSo.FindProperty("label").objectReferenceValue = label;
+        indicatorSo.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    // Flèche plate de 1 m pointant vers +X (visible des deux côtés), enregistrée comme asset.
+    private static Mesh GetOrCreateArrowMesh()
+    {
+        string path = $"{ModelsDir}/Fleche_Indicateur.asset";
+        Mesh mesh = AssetDatabase.LoadAssetAtPath<Mesh>(path);
+        if (mesh != null)
+        {
+            return mesh;
+        }
+
+        mesh = new Mesh { name = "Fleche_Indicateur" };
+        mesh.vertices = new[]
+        {
+            new Vector3(-0.5f, -0.12f, 0f), new Vector3(0.1f, -0.12f, 0f), new Vector3(0.1f, 0.12f, 0f), new Vector3(-0.5f, 0.12f, 0f),
+            new Vector3(0.1f, -0.32f, 0f), new Vector3(0.5f, 0f, 0f), new Vector3(0.1f, 0.32f, 0f)
+        };
+        mesh.triangles = new[] { 0, 2, 1, 0, 3, 2, 4, 6, 5, 0, 1, 2, 0, 2, 3, 4, 5, 6 };
+        mesh.normals = new[]
+        {
+            Vector3.back, Vector3.back, Vector3.back, Vector3.back, Vector3.back, Vector3.back, Vector3.back
+        };
+        mesh.RecalculateBounds();
+        AssetDatabase.CreateAsset(mesh, path);
+        OwnAssets.Add(mesh);
+        return mesh;
+    }
+
+    private static Material GetOrCreateUnlitMaterial(string name, Color color)
+    {
+        Shader unlit = Shader.Find("Universal Render Pipeline/Unlit");
+        string path = $"{MaterialsDir}/{name}.mat";
+        Material material = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (material == null)
+        {
+            EnsureFolder(MaterialsDir);
+            material = new Material(unlit);
+            AssetDatabase.CreateAsset(material, path);
+        }
+        material.shader = unlit;
+        material.SetColor("_BaseColor", color);
+        material.enableInstancing = true;
+        EditorUtility.SetDirty(material);
+        OwnAssets.Add(material);
+        return material;
     }
 
     // Matériau déjà chargé par le générateur, sinon celui du projet (sans changer ses réglages), sinon créé.
