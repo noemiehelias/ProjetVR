@@ -1430,6 +1430,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HUDLeftHand
       objectReference: {fileID: 0}
+    - target: {fileID: 2741603355708434950, guid: b83c1d45ae7ba2048ba799bb57b30469, type: 3}
+      propertyPath: m_text
+      value: "D\xE9placement :\\nJoystick"
+      objectReference: {fileID: 0}
     - target: {fileID: 8455904279294423312, guid: b83c1d45ae7ba2048ba799bb57b30469, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -4205,7 +4209,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5934120735942406512, guid: 8eb66578984fe644fa1260fe62a980ad, type: 3}
       propertyPath: m_text
-      value: "Tourner la t\xEAte :\\nJoystick Droit"
+      value: "Tourner la t\xEAte :\\nJoystick"
       objectReference: {fileID: 0}
     - target: {fileID: 7440973335260765129, guid: 8eb66578984fe644fa1260fe62a980ad, type: 3}
       propertyPath: m_Pivot.x

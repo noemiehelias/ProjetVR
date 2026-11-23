@@ -1035,7 +1035,7 @@ PrefabInstance:
       objectReference: {fileID: 769419152}
     - target: {fileID: 1619066930426042033, guid: 0a7d2469f24041c4284c66706f84c45e, type: 3}
       propertyPath: _controllerTurn._value
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1619066930426042033, guid: 0a7d2469f24041c4284c66706f84c45e, type: 3}
       propertyPath: _rotationSmoothVelocity._value
@@ -1045,9 +1045,17 @@ PrefabInstance:
       propertyPath: _centerEyeCamera
       value: 
       objectReference: {fileID: 769419152}
-    - target: {fileID: 3903482226883268838, guid: 0a7d2469f24041c4284c66706f84c45e, type: 3}
+    - target: {fileID: 3903482225804038116, guid: 0a7d2469f24041c4284c66706f84c45e, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3903482226209413050, guid: 0a7d2469f24041c4284c66706f84c45e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3903482226883268838, guid: 0a7d2469f24041c4284c66706f84c45e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4148778239110795873, guid: 0a7d2469f24041c4284c66706f84c45e, type: 3}
       propertyPath: m_Name
@@ -1105,6 +1113,10 @@ PrefabInstance:
       propertyPath: _ovrCameraRig
       value: 
       objectReference: {fileID: 2089677219}
+    - target: {fileID: 7245423369569572801, guid: 0a7d2469f24041c4284c66706f84c45e, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1141,6 +1153,17 @@ MonoBehaviour:
   installationRoutineCheckpoint:
     _installationRoutineId: 2063f481-1b63-4eda-9ee8-a00df98536bc
     _installationVariants: []
+--- !u!114 &1865583206 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2336446269904782542, guid: 0a7d2469f24041c4284c66706f84c45e, type: 3}
+  m_PrefabInstance: {fileID: 1865583202}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03190b23f0f30f74dacc4ed3992541b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1924969577
 GameObject:
   m_ObjectHideFlags: 0
@@ -1544,6 +1567,10 @@ MonoBehaviour:
   ascendDescendSpeed: 5
   boostMultiplier: 3
   accelerationSmoothness: 1
+  snapTurnAngle: 45
+  snapThreshold: 0.8
+  resetThreshold: 0.3
+  snapDuration: 0.1
 --- !u!82 &2089677223
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1702,12 +1729,17 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bb650f1ad8bb1784dad1dc59298d8278, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VignetteController
-  playerCamera: {fileID: 769419155}
+  m_EditorClassIdentifier: Assembly-CSharp::CinetoseController
   spaceFlight: {fileID: 2089677222}
-  maxAlpha: 0.75
-  fadeSpeed: 5
-  forceShow: 0
+  tunnelingEffect: {fileID: 1865583206}
+  fovWithoutEffect: 110
+  fovAtFullEffect: 70
+  turnWeight: 1
+  accelerationWeight: 0.6
+  accelerationForFullEffect: 12
+  boostWeight: 1
+  fadeInSpeed: 4
+  fadeOutSpeed: 1.5
 --- !u!4 &577048278479942581 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 52652632905133235, guid: 819fe3ca51c661f4786df2e7e022ecb8, type: 3}
@@ -2461,6 +2493,11 @@ PrefabInstance:
     - target: {fileID: 289222190829390224, guid: 8eb66578984fe644fa1260fe62a980ad, type: 3}
       propertyPath: m_Name
       value: HUDRightHand
+      objectReference: {fileID: 0}
+    - target: {fileID: 5934120735942406512, guid: 8eb66578984fe644fa1260fe62a980ad, type: 3}
+      propertyPath: m_text
+      value: "Monter/Descendre :\\nJoystick Haut et Bas\\nTourner la t\xEAte:\\nJoystick
+        Gauche et Droite\\nBoost : G\xE2chette"
       objectReference: {fileID: 0}
     - target: {fileID: 7440973335260765129, guid: 8eb66578984fe644fa1260fe62a980ad, type: 3}
       propertyPath: m_Pivot.x
