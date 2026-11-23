@@ -690,6 +690,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!64 &21891669
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2384,6 +2388,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!64 &97577849
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -4851,6 +4859,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!64 &216340832
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -9086,6 +9098,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!64 &388743242
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -10025,6 +10041,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!64 &435948443
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -13390,6 +13410,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!64 &579426235
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -15758,6 +15782,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!64 &675443107
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -16508,6 +16536,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!95 &701801238
 Animator:
   serializedVersion: 7
@@ -20375,6 +20407,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!64 &830087988
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -24259,11 +24295,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b67f522c70bb23c44bc5e998b76064a2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -42
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b67f522c70bb23c44bc5e998b76064a2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 51.90076
+      value: 51.900772
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b67f522c70bb23c44bc5e998b76064a2, type: 3}
       propertyPath: m_LocalRotation.w
@@ -24432,6 +24468,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!64 &983917296
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -25284,6 +25324,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!64 &1010199266
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -27689,6 +27733,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!64 &1127489112
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -32998,6 +33046,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!64 &1320075221
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -39559,6 +39611,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!64 &1586966108
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -41477,6 +41533,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!95 &1693788817
 Animator:
   serializedVersion: 7
@@ -42331,6 +42391,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!64 &1731071210
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -42554,6 +42618,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!64 &1740194637
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -43867,6 +43935,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!64 &1782319555
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -46531,6 +46603,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!95 &1890172309
 Animator:
   serializedVersion: 7
@@ -46919,6 +46995,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!64 &1894104385
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -48946,6 +49026,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!64 &1938511542
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -49839,6 +49923,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!64 &1968618747
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -53891,6 +53979,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!64 &2116555323
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -54452,6 +54544,10 @@ MonoBehaviour:
   groundCollider: {fileID: 2147031303}
   boundaryMargin: 2
   rayHeight: 50
+  lookAheadTime: 0.5
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!95 &2136474250
 Animator:
   serializedVersion: 7
