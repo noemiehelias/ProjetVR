@@ -13,6 +13,8 @@ public class SpaceFlight : MonoBehaviour
     private Vector2 _rightStick;
     private bool _isBoosting;
     public bool IsBoosting => _isBoosting;
+    // Ajout pour le HUD.
+    public bool IsMoving => _leftStick.magnitude > 0.1f || Mathf.Abs(_rightStick.y) > 0.1f || Mathf.Abs(_rightStick.x) > 0.1f;
 
     void Start()
     {
