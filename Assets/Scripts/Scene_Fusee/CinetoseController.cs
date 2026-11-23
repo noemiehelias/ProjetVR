@@ -1,93 +1,88 @@
 using UnityEngine;
-// Test.
+using Oculus.Interaction;
+
 public class CinetoseController : MonoBehaviour
 {
-    [SerializeField] Transform playerCamera;
     [SerializeField] SpaceFlight spaceFlight;
-    [SerializeField] float maxAlpha = 0.85f;
-    [SerializeField] float fadeSpeed = 8f;
+    [SerializeField] TunnelingEffect tunnelingEffect;
 
-    [Header("DEBUG")]
-    [SerializeField] bool forceShow = false;
+    // FOV au repos (aucune vignette).
+    [SerializeField] float fovWithoutEffect = 110f;
 
-    private Material _material;
-    private float _currentAlpha = 0f;
+    // FOV au maximum de l'effet.
+    [SerializeField] float fovAtFullEffect = 70f;
+    // Poids du virage (Snap Turn) dans l'effet.
+    [SerializeField, Range(0f, 1f)] float turnWeight = 1f;
+
+    // Poids de l'accélération dans l'effet.
+    [SerializeField, Range(0f, 1f)] float accelerationWeight = 0.6f;
+
+    // Accélération (m/s²) pour déclencher l'effet maximum.
+    [SerializeField] float accelerationForFullEffect = 12f;
+
+    // Poids du Boost dans l'effet.
+    [SerializeField, Range(0f, 1f)] float boostWeight = 1f;
+
+    // Transitions.
+    [SerializeField] float fadeInSpeed = 4f;
+    [SerializeField] float fadeOutSpeed = 1.5f;
+
+    private float _currentStrength = 0f;
+    private Vector3 _lastVelocity;
 
     void Start()
     {
-        if (playerCamera == null) return;
+        if (spaceFlight == null || tunnelingEffect == null)
+        {
+            Debug.LogError("CinetoseController: Références manquantes !");
+            enabled = false;
+            return;
+        }
 
-        // 1. Création d'un GameObject vide.
-        GameObject quadObj = new GameObject("VignetteQuad");
-        quadObj.transform.SetParent(playerCamera, false);
-        quadObj.transform.localPosition = new Vector3(0f, 0f, 1f); // 1 mètre devant.
-        quadObj.transform.localRotation = Quaternion.identity;
-        quadObj.transform.localScale = new Vector3(2f, 2f, 1f); // 2x2 mètres.
-
-        // 2. Création manuelle du Mesh (Quad).
-        MeshFilter meshFilter = quadObj.AddComponent<MeshFilter>();
-        MeshRenderer meshRenderer = quadObj.AddComponent<MeshRenderer>();
-
-        Mesh mesh = new Mesh();
-        mesh.vertices = new Vector3[] {
-            new Vector3(-0.5f, -0.5f, 0), new Vector3( 0.5f, -0.5f, 0),
-            new Vector3(-0.5f,  0.5f, 0), new Vector3( 0.5f,  0.5f, 0)
-        };
-        mesh.uv = new Vector2[] {
-            new Vector2(0, 0), new Vector2(1, 0),
-            new Vector2(0, 1), new Vector2(1, 1)
-        };
-        mesh.triangles = new int[] { 0, 2, 1, 2, 3, 1 };
-        mesh.RecalculateNormals();
-        meshFilter.mesh = mesh;
-
-        // 3. Création du matériau transparent.
-        Shader shader = Shader.Find("Sprites/Default");
-        if (shader == null) shader = Shader.Find("Universal Render Pipeline/Unlit");
-
-        _material = new Material(shader);
-        _material.mainTexture = GenerateVignetteTexture();
-        meshRenderer.material = _material;
-
-        meshRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-        meshRenderer.receiveShadows = false;
-
-        // On commence invisible.
-        _material.color = new Color(1f, 1f, 1f, 0f);
+        _lastVelocity = spaceFlight.CurrentVelocity;
+        tunnelingEffect.UseAimingTarget = false;
+        tunnelingEffect.UserFOV = 360f;
+        tunnelingEffect.enabled = false;
     }
 
     void Update()
     {
-        if (_material == null || spaceFlight == null) return;
+        if (spaceFlight == null || tunnelingEffect == null) return;
 
-        bool shouldShow = spaceFlight.IsBoosting || forceShow;
-        float targetAlpha = shouldShow ? maxAlpha : 0f;
+        float dt = Time.deltaTime;
+        if (dt <= 0f) return;
 
-        _currentAlpha = Mathf.Lerp(_currentAlpha, targetAlpha, Time.deltaTime * fadeSpeed);
-        _material.color = new Color(1f, 1f, 1f, _currentAlpha);
-    }
+        // 1. Calcul de l'accélération.
+        Vector3 currentVelocity = spaceFlight.CurrentVelocity;
+        Vector3 accelerationVector = (currentVelocity - _lastVelocity) / dt;
+        _lastVelocity = currentVelocity;
 
-    private Texture2D GenerateVignetteTexture()
-    {
-        int size = 256;
-        Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
-        Color[] pixels = new Color[size * size];
-        Vector2 center = new Vector2(size / 2f, size / 2f);
-        float maxDist = size / 2f;
+        float accelerationPart = Mathf.Clamp01(accelerationVector.magnitude / accelerationForFullEffect) * accelerationWeight;
 
-        for (int y = 0; y < size; y++)
+        // 2. Calcul du Snap Turn.
+        float turnPart = spaceFlight.IsSnapping ? turnWeight : 0f;
+
+        // 3. Calcul du Boost.
+        float boostPart = spaceFlight.IsBoosting ? boostWeight : 0f;
+        
+        // 4. On prend le maximum des trois.
+        float targetStrength = Mathf.Max(accelerationPart, turnPart, boostPart);
+
+        // 5. Transition douce.
+        float speed = targetStrength > _currentStrength ? fadeInSpeed : fadeOutSpeed;
+        _currentStrength = Mathf.MoveTowards(_currentStrength, targetStrength, speed * dt);
+
+        // 6. Application sur le composant de Meta.
+        if (_currentStrength > 0.01f)
         {
-            for (int x = 0; x < size; x++)
-            {
-                float dist = Vector2.Distance(new Vector2(x, y), center) / maxDist;
-                // Centre transparent (alpha=0), bords opaques (alpha=1)
-                float alpha = Mathf.SmoothStep(0f, 1f, (dist - 0.3f) / 0.7f);
-                pixels[y * size + x] = new Color(0f, 0f, 0f, Mathf.Clamp01(alpha));
-            }
+            tunnelingEffect.enabled = true;
+            tunnelingEffect.AlphaStrength = 1f;
+            tunnelingEffect.UserFOV = Mathf.Lerp(fovWithoutEffect, fovAtFullEffect, _currentStrength);
         }
-
-        tex.SetPixels(pixels);
-        tex.Apply();
-        return tex;
+        else if (tunnelingEffect.enabled)
+        {
+            tunnelingEffect.UserFOV = 360f;
+            tunnelingEffect.enabled = false;
+        }
     }
 }
