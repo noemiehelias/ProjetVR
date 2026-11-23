@@ -2401,7 +2401,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 2212009239438826721, guid: 51c6701c85832a04597cd9e1a408a73f, type: 3}
 --- !u!114 &347258384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2418,6 +2418,7 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 755071631}
   boundaryMargin: 2
+  rayHeight: 50
 --- !u!4 &358401289 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: cc566005626a69c4e80830c134069114, type: 3}
@@ -3341,6 +3342,135 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 05e503a9de61a1f4f9a607fcdb44960c, type: 3}
   m_PrefabInstance: {fileID: 750864233}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &536761133
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 536761135}
+  - component: {fileID: 536761134}
+  m_Layer: 0
+  m_Name: Sound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &536761134
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 536761133}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 7ddbcce1276aad24f8299a340900c0f9, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0.5
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &536761135
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 536761133}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.10453, y: 0.00001, z: 9.69629}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &558925333
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3942,6 +4072,7 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 755071631}
   boundaryMargin: 2
+  rayHeight: 50
 --- !u!64 &683494750
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3963,7 +4094,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 2212009239438826721, guid: 51c6701c85832a04597cd9e1a408a73f, type: 3}
 --- !u!4 &683494751 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 51c6701c85832a04597cd9e1a408a73f, type: 3}
@@ -5659,6 +5790,7 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 755071631}
   boundaryMargin: 2
+  rayHeight: 50
 --- !u!64 &910502644
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5680,7 +5812,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 2212009239438826721, guid: 51c6701c85832a04597cd9e1a408a73f, type: 3}
 --- !u!4 &910502645 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 51c6701c85832a04597cd9e1a408a73f, type: 3}
@@ -9182,7 +9314,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 2212009239438826721, guid: 51c6701c85832a04597cd9e1a408a73f, type: 3}
 --- !u!114 &1676791558
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9199,6 +9331,7 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 755071631}
   boundaryMargin: 2
+  rayHeight: 50
 --- !u!95 &1676791559
 Animator:
   serializedVersion: 7
@@ -9283,7 +9416,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 2212009239438826721, guid: 51c6701c85832a04597cd9e1a408a73f, type: 3}
 --- !u!114 &1684594600
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9300,6 +9433,7 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 755071631}
   boundaryMargin: 2
+  rayHeight: 50
 --- !u!95 &1684594601
 Animator:
   serializedVersion: 7
@@ -11233,6 +11367,7 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 755071631}
   boundaryMargin: 2
+  rayHeight: 50
 --- !u!64 &2030358732
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -11254,7 +11389,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 2212009239438826721, guid: 51c6701c85832a04597cd9e1a408a73f, type: 3}
 --- !u!4 &2030358733 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 51c6701c85832a04597cd9e1a408a73f, type: 3}
@@ -11665,3 +11800,4 @@ SceneRoots:
   - {fileID: 365233650}
   - {fileID: 1531443475}
   - {fileID: 1826714506}
+  - {fileID: 536761135}
