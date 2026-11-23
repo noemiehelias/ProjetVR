@@ -2401,7 +2401,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 2212009239438826721, guid: 51c6701c85832a04597cd9e1a408a73f, type: 3}
 --- !u!114 &347258384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2418,6 +2418,7 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 755071631}
   boundaryMargin: 2
+  rayHeight: 50
 --- !u!4 &358401289 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: cc566005626a69c4e80830c134069114, type: 3}
@@ -4071,6 +4072,7 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 755071631}
   boundaryMargin: 2
+  rayHeight: 50
 --- !u!64 &683494750
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -4092,7 +4094,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 2212009239438826721, guid: 51c6701c85832a04597cd9e1a408a73f, type: 3}
 --- !u!4 &683494751 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 51c6701c85832a04597cd9e1a408a73f, type: 3}
@@ -5788,6 +5790,7 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 755071631}
   boundaryMargin: 2
+  rayHeight: 50
 --- !u!64 &910502644
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5809,7 +5812,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 2212009239438826721, guid: 51c6701c85832a04597cd9e1a408a73f, type: 3}
 --- !u!4 &910502645 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 51c6701c85832a04597cd9e1a408a73f, type: 3}
@@ -9311,7 +9314,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 2212009239438826721, guid: 51c6701c85832a04597cd9e1a408a73f, type: 3}
 --- !u!114 &1676791558
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9328,6 +9331,7 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 755071631}
   boundaryMargin: 2
+  rayHeight: 50
 --- !u!95 &1676791559
 Animator:
   serializedVersion: 7
@@ -9412,7 +9416,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 2212009239438826721, guid: 51c6701c85832a04597cd9e1a408a73f, type: 3}
 --- !u!114 &1684594600
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9429,6 +9433,7 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 755071631}
   boundaryMargin: 2
+  rayHeight: 50
 --- !u!95 &1684594601
 Animator:
   serializedVersion: 7
@@ -11362,6 +11367,7 @@ MonoBehaviour:
   rotationSpeed: 120
   groundCollider: {fileID: 755071631}
   boundaryMargin: 2
+  rayHeight: 50
 --- !u!64 &2030358732
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -11383,7 +11389,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 2212009239438826721, guid: 51c6701c85832a04597cd9e1a408a73f, type: 3}
 --- !u!4 &2030358733 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 51c6701c85832a04597cd9e1a408a73f, type: 3}
