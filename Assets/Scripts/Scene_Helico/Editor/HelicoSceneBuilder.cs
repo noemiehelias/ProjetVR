@@ -26,6 +26,22 @@ public static class HelicoSceneBuilder
     private const string CityRootName = "Ville";
     private const string CockpitName = "Cockpit_Helico";
 
+    // --- Fusée et transition vers la scène suivante ---
+    private const string SpaceKitDir = "Assets/Models/Scene_Helico/Kenney_SpaceKit";
+    private const string RocketRootName = "Fusee_Toit";
+    private const string TransitionName = "Transition_To_Fusee";   // même convention que les autres scènes
+    private const string NextSceneName = "SceneFusee";
+    private const float RocketScale = 4f;          // pièces Kenney de 1 m de large -> fusée d'environ 20 m
+    private const float RocketZoneMargin = 10f;    // la transition se déclenche à moins de 10 m de la fusée
+    private const float SceneDuration = 60f;       // changement de scène forcé après 60 s
+
+    // Pièces empilées de bas en haut (hauteur de pose en unités Kenney, avant mise à l'échelle).
+    private static readonly (string model, float y)[] RocketStack =
+    {
+        ("rocket_baseA", 0f), ("rocket_finsA", 1f), ("rocket_fuelB", 1.7f),
+        ("rocket_sidesA", 2.7f), ("rocket_fuelA", 3.7f), ("rocket_topA", 4.2f)
+    };
+
     // --- Paramètres de la ville ---
     private const int BlocksX = 8;
     private const int BlocksZ = 8;
@@ -142,6 +158,7 @@ public static class HelicoSceneBuilder
         Debug.Log("HelicoSceneBuilder : triangles (LOD0) par partie :" + stats);
 
         SetupRig(layout, startPosition, startRotation);
+        SetupRocketTransition();
         SetupLighting();
 
         EditorSceneManager.MarkSceneDirty(scene);
@@ -758,9 +775,148 @@ public static class HelicoSceneBuilder
         }
 
         SetupCockpitFollow(cockpit.gameObject, FindDeep(rig.transform, "CenterEyeAnchor"));
+        SetupRocketTransition();
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
-        Debug.Log("HelicoSceneBuilder : scène mise à jour (le cockpit suit le joueur).");
+        foreach (Object asset in OwnAssets)
+        {
+            AssetDatabase.SaveAssetIfDirty(asset);
+        }
+        Debug.Log("HelicoSceneBuilder : scène mise à jour (cockpit qui suit le joueur, fusée et transition).");
+    }
+
+    // ------------------------------------------------------------------ Fusée et transition
+
+    // Pose une fusée sur le toit du plus haut bâtiment et, autour, la zone de transition vers la scène
+    // fusée (script SceneTransition de l'équipe : fondu au noir, changement forcé après 60 s).
+    // Relançable : une fusée ou une transition déjà présentes sont remplacées.
+    private static void SetupRocketTransition()
+    {
+        Scene scene = SceneManager.GetActiveScene();
+        GameObject city = scene.GetRootGameObjects().FirstOrDefault(g => g.name == CityRootName);
+        Transform buildings = city != null ? city.transform.Find("Batiments") : null;
+        OVRCameraRig rig = Object.FindFirstObjectByType<OVRCameraRig>();
+        Transform head = rig != null ? FindDeep(rig.transform, "CenterEyeAnchor") : null;
+        if (buildings == null || head == null)
+        {
+            Debug.LogError("HelicoSceneBuilder : Ville/Batiments ou CenterEyeAnchor introuvable, fusée non placée.");
+            return;
+        }
+
+        Transform oldRocket = city.transform.Find(RocketRootName);
+        if (oldRocket != null)
+        {
+            Object.DestroyImmediate(oldRocket.gameObject);
+        }
+        foreach (GameObject root in scene.GetRootGameObjects())
+        {
+            if (root.name == TransitionName)
+            {
+                Object.DestroyImmediate(root);
+            }
+        }
+
+        // Le plus haut bâtiment de la ville (un gratte-ciel du centre).
+        Transform tallest = null;
+        Bounds roofBounds = default;
+        foreach (Transform building in buildings)
+        {
+            Bounds b = GetBounds(building.gameObject);
+            if (tallest == null || b.max.y > roofBounds.max.y)
+            {
+                tallest = building;
+                roofBounds = b;
+            }
+        }
+        if (tallest == null)
+        {
+            Debug.LogError("HelicoSceneBuilder : aucun bâtiment trouvé, fusée non placée.");
+            return;
+        }
+
+        Material padMaterial = MaterialOrLoad(ref matHeliport, "M_Helico_Heliport", new Color(0.16f, 0.17f, 0.18f));
+        Material ringMaterial = MaterialOrLoad(ref matMarkYellow, "M_Helico_Marquage_Jaune", new Color(0.96f, 0.76f, 0.12f));
+
+        Transform group = NewGroup(RocketRootName, city.transform);
+        group.position = new Vector3(roofBounds.center.x, roofBounds.max.y, roofBounds.center.z);
+
+        // Plateforme de lancement (le dessus du bâtiment n'est pas forcément plat).
+        float padDiameter = Mathf.Min(14f, 2f * Mathf.Min(roofBounds.extents.x, roofBounds.extents.z) - 1f);
+        GameObject pad = CreatePrimitive(PrimitiveType.Cylinder, "Plateforme_Lancement", group, new Vector3(0f, 0.3f, 0f),
+            new Vector3(padDiameter, 0.3f, padDiameter), padMaterial);
+        BoxCollider padCollider = pad.AddComponent<BoxCollider>();
+        padCollider.size = new Vector3(1f, 2f, 1f);
+        CreatePrimitive(PrimitiveType.Cylinder, "Cercle_Jaune", group, new Vector3(0f, 0.61f, 0f),
+            new Vector3(padDiameter - 1f, 0.01f, padDiameter - 1f), ringMaterial);
+        CreatePrimitive(PrimitiveType.Cylinder, "Cercle_Interieur", group, new Vector3(0f, 0.64f, 0f),
+            new Vector3(padDiameter - 2.2f, 0.01f, padDiameter - 2.2f), padMaterial);
+        const float padTop = 0.6f;
+
+        // La fusée Kenney (Space Kit), pièces empilées, avec leurs propres matériaux.
+        GameObject rocket = new GameObject("Fusee");
+        rocket.transform.SetParent(group, false);
+        rocket.transform.localPosition = new Vector3(0f, padTop, 0f);
+        foreach ((string model, float y) in RocketStack)
+        {
+            GameObject asset = LoadModel(SpaceKitDir, model);
+            if (asset == null)
+            {
+                continue;
+            }
+            GameObject piece = (GameObject)PrefabUtility.InstantiatePrefab(asset, rocket.transform);
+            piece.transform.localPosition = new Vector3(0f, y * RocketScale, 0f);
+            piece.transform.localScale *= RocketScale;
+        }
+        Bounds rocketBounds = GetBounds(rocket);
+        BoxCollider rocketCollider = rocket.AddComponent<BoxCollider>();
+        rocketCollider.center = rocket.transform.InverseTransformPoint(rocketBounds.center);
+        rocketCollider.size = rocketBounds.size;
+        MarkStatic(group.gameObject);
+
+        // Fondu au noir (même réglage que les autres scènes) ; il fait aussi le fondu d'arrivée.
+        OVRScreenFade fade = GetOrAdd<OVRScreenFade>(head.gameObject);
+        SerializedObject fadeSo = new SerializedObject(fade);
+        fadeSo.FindProperty("fadeTime").floatValue = 1f;
+        fadeSo.FindProperty("fadeColor").colorValue = new Color(0.01f, 0.01f, 0.01f, 1f);
+        fadeSo.ApplyModifiedPropertiesWithoutUndo();
+
+        // Zone de transition : invisible (trigger), donc ignorée par les collisions de l'hélicoptère.
+        GameObject zone = new GameObject(TransitionName);
+        zone.transform.position = rocketBounds.center;
+        BoxCollider zoneCollider = zone.AddComponent<BoxCollider>();
+        zoneCollider.isTrigger = true;
+        zoneCollider.size = rocketBounds.size + Vector3.one * (2f * RocketZoneMargin);
+        SceneTransition transition = zone.AddComponent<SceneTransition>();
+        SerializedObject transitionSo = new SerializedObject(transition);
+        transitionSo.FindProperty("nextSceneName").stringValue = NextSceneName;
+        transitionSo.FindProperty("head").objectReferenceValue = head;
+        transitionSo.FindProperty("screenFade").objectReferenceValue = fade;
+        transitionSo.FindProperty("fadeDuration").floatValue = 1f;
+        transitionSo.FindProperty("autoChange").boolValue = true;
+        transitionSo.FindProperty("autoChangeDelay").floatValue = SceneDuration;
+        transitionSo.ApplyModifiedPropertiesWithoutUndo();
+
+        Debug.Log($"HelicoSceneBuilder : fusée posée sur {tallest.name} (toit à {roofBounds.max.y:0} m, fusée de {rocketBounds.size.y:0} m).");
+    }
+
+    // Matériau déjà chargé par le générateur, sinon celui du projet (sans changer ses réglages), sinon créé.
+    private static Material MaterialOrLoad(ref Material cached, string name, Color color)
+    {
+        if (cached != null)
+        {
+            return cached;
+        }
+        cached = AssetDatabase.LoadAssetAtPath<Material>($"{MaterialsDir}/{name}.mat");
+        if (cached == null)
+        {
+            if (litShader == null)
+            {
+                litShader = Shader.Find("Universal Render Pipeline/Lit");
+            }
+            EnsureFolder(MaterialsDir);
+            cached = GetOrCreateMaterial(name, color, 0.2f);
+        }
+        return cached;
     }
 
     // Le rig d'interaction Meta contient une locomotion au sol (gravité, glissement, téléportation,
