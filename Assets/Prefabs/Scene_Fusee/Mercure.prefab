@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 3759610488468500527}
   - component: {fileID: 4203593614386949884}
   - component: {fileID: 4860047033354072318}
-  - component: {fileID: 715966943782465498}
   - component: {fileID: 9135682770724583621}
   m_Layer: 0
   m_Name: Mercure
@@ -142,20 +141,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &715966943782465498
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3872091534871075290}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c34a2d8bcef4834094d45cc5d995395, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CelestialOrbit
-  orbitPeriodInHours: 2112
-  timeScale: 1000
 --- !u!114 &9135682770724583621
 MonoBehaviour:
   m_ObjectHideFlags: 0

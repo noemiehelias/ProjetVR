@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 2994036779719726641}
   - component: {fileID: 5940968292057515411}
   - component: {fileID: 1411002170940614946}
-  - component: {fileID: 7995438540397891245}
   - component: {fileID: 1429263636648413589}
   m_Layer: 0
   m_Name: Venus
@@ -142,20 +141,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &7995438540397891245
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4047950177154859001}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c34a2d8bcef4834094d45cc5d995395, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CelestialOrbit
-  orbitPeriodInHours: 5392
-  timeScale: 1000
 --- !u!114 &1429263636648413589
 MonoBehaviour:
   m_ObjectHideFlags: 0
