@@ -54,7 +54,7 @@ public class SpaceFlight : MonoBehaviour
         if (_rb != null)
         {
             _rb.useGravity = false;
-            _rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+            _rb.constraints = RigidbodyConstraints.FreezeRotation;
             _rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
         }
 

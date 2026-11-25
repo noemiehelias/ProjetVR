@@ -2806,6 +2806,10 @@ PrefabInstance:
       propertyPath: timeScale
       value: 100
       objectReference: {fileID: 0}
+    - target: {fileID: 4582076795424819927, guid: 819fe3ca51c661f4786df2e7e022ecb8, type: 3}
+      propertyPath: m_Radius
+      value: 0.502
+      objectReference: {fileID: 0}
     - target: {fileID: 7658843504968019288, guid: 819fe3ca51c661f4786df2e7e022ecb8, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
