@@ -1671,13 +1671,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpaceFlight
   playerEyes: {fileID: 769419155}
   speed: 10
-  ascendDescendSpeed: 5
+  ascendDescendSpeed: 10
   boostMultiplier: 3
   accelerationSmoothness: 1
   snapTurnAngle: 45
-  snapThreshold: 0.8
-  resetThreshold: 0.3
-  snapDuration: 0.1
 --- !u!82 &2089677223
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1897,7 +1894,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1425094082089837735, guid: 4c683c5c10457a844867fcf228095caa, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.4482381
+      value: 1.24
       objectReference: {fileID: 0}
     - target: {fileID: 1425094082089837735, guid: 4c683c5c10457a844867fcf228095caa, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1984,7 +1981,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 108499871300658413, guid: 3aaacdbb1a811584d960a14d5a03d4fe, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.0956972
+      value: 1.0452
       objectReference: {fileID: 0}
     - target: {fileID: 108499871300658413, guid: 3aaacdbb1a811584d960a14d5a03d4fe, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2236,7 +2233,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 995178099835470544, guid: b83c1d45ae7ba2048ba799bb57b30469, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2741603355708434950, guid: b83c1d45ae7ba2048ba799bb57b30469, type: 3}
+      propertyPath: m_text
+      value: "Boost : G\xE2chette"
       objectReference: {fileID: 0}
     - target: {fileID: 8455904279294423312, guid: b83c1d45ae7ba2048ba799bb57b30469, type: 3}
       propertyPath: m_Pivot.x
@@ -2549,7 +2550,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3283181077836471487, guid: 01a39c44f8b27b241bdfbdf87df0045a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.2719676
+      value: 1.1638
       objectReference: {fileID: 0}
     - target: {fileID: 3283181077836471487, guid: 01a39c44f8b27b241bdfbdf87df0045a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2724,7 +2725,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 52652632905133235, guid: 819fe3ca51c661f4786df2e7e022ecb8, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.91942674
+      value: 0.8872
       objectReference: {fileID: 0}
     - target: {fileID: 52652632905133235, guid: 819fe3ca51c661f4786df2e7e022ecb8, type: 3}
       propertyPath: m_LocalRotation.w

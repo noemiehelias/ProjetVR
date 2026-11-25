@@ -3,7 +3,9 @@ using Oculus.Interaction;
 
 public class CinetoseController : MonoBehaviour
 {
+    // Référence à SpaceFlight.cs.
     [SerializeField] SpaceFlight spaceFlight;
+    // Référence à TunnelingEffect.
     [SerializeField] TunnelingEffect tunnelingEffect;
 
     // FOV au repos (aucune vignette).
