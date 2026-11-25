@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 7658843504968019288}
   - component: {fileID: 4582076795424819927}
   - component: {fileID: 3123637525681277977}
-  - component: {fileID: 3187348301039060678}
   - component: {fileID: 1893716393288938131}
   m_Layer: 0
   m_Name: Jupiter
@@ -142,20 +141,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &3187348301039060678
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 357641734084739169}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c34a2d8bcef4834094d45cc5d995395, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CelestialOrbit
-  orbitPeriodInHours: 104000
-  timeScale: 1000
 --- !u!114 &1893716393288938131
 MonoBehaviour:
   m_ObjectHideFlags: 0
