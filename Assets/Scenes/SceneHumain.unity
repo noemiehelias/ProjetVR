@@ -4741,7 +4741,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 518237194329859498, guid: 6bbab6f92be25b9409104dced0bcdadc, type: 3}
       propertyPath: degreesPerSecond
-      value: 0
+      value: 600
       objectReference: {fileID: 0}
     - target: {fileID: 1975352452680408700, guid: 6bbab6f92be25b9409104dced0bcdadc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4789,7 +4789,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5448211613716748204, guid: 6bbab6f92be25b9409104dced0bcdadc, type: 3}
       propertyPath: degreesPerSecond
-      value: 0
+      value: 1000
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
