@@ -2,6 +2,8 @@ using UnityEngine;
 
 // Fait rouler une voiture dans les rues de la ville : elle va de carrefour en carrefour
 // sur la voie de droite et choisit une nouvelle direction au hasard à chaque carrefour.
+// La voiture est solide (l'hélicoptère ne la traverse pas) et s'arrête si l'hélicoptère
+// se trouve juste devant elle, au lieu de rentrer dedans.
 public class CarDriver : MonoBehaviour
 {
     [Header("Ville")]
@@ -13,14 +15,51 @@ public class CarDriver : MonoBehaviour
     [SerializeField] private float laneOffset = 2.5f;
     [SerializeField] private float rotationSpeed = 240f;
 
+    [Header("Obstacles")]
+    [Tooltip("La voiture s'arrête si l'hélicoptère se trouve à moins de cette distance devant elle (m).")]
+    [SerializeField] private float stopDistance = 3f;
+
     private static readonly Vector2Int[] Directions =
     {
         new Vector2Int(1, 0), new Vector2Int(-1, 0), new Vector2Int(0, 1), new Vector2Int(0, -1)
     };
 
+    // Boîte de collision de l'hélicoptère du joueur, partagée par toutes les voitures.
+    private static BoxCollider playerHull;
+    private static float nextPlayerSearch;
+
     private Vector2Int currentNode;
     private Vector2Int direction;
     private Vector3 target;
+    private readonly Collider[] nearby = new Collider[16];
+    private BoxCollider body;
+    private float nextBlockCheck;
+    private bool blocked;
+
+    private void Awake()
+    {
+        EnsureSolid();
+    }
+
+    // Sécurité : si le prefab n'a pas encore de collision, on en ajoute une à la volée.
+    // Un Rigidbody cinématique est la bonne pratique pour un objet qui bouge par script et a une collision.
+    private void EnsureSolid()
+    {
+        body = GetComponent<BoxCollider>();
+        if (body == null)
+        {
+            body = gameObject.AddComponent<BoxCollider>();
+            body.center = new Vector3(0f, 0.78f, 0f);
+            body.size = new Vector3(1.9f, 1.56f, 4.4f);
+        }
+        Rigidbody rigidBody = GetComponent<Rigidbody>();
+        if (rigidBody == null)
+        {
+            rigidBody = gameObject.AddComponent<Rigidbody>();
+        }
+        rigidBody.isKinematic = true;
+        rigidBody.useGravity = false;
+    }
 
     private void Start()
     {
@@ -43,6 +82,17 @@ public class CarDriver : MonoBehaviour
 
     private void Update()
     {
+        // L'hélicoptère est-il juste devant ? (vérifié 10 fois par seconde)
+        if (Time.time >= nextBlockCheck)
+        {
+            nextBlockCheck = Time.time + 0.1f;
+            blocked = IsBlockedByPlayer();
+        }
+        if (blocked)
+        {
+            return;
+        }
+
         Vector3 toTarget = target - transform.position;
         float step = speed * Time.deltaTime;
 
@@ -62,6 +112,39 @@ public class CarDriver : MonoBehaviour
         // Orienter progressivement la voiture dans le sens de la marche.
         Quaternion targetRotation = Quaternion.LookRotation(new Vector3(moveDirection.x, 0f, moveDirection.z));
         transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+    }
+
+    // Vrai si l'hélicoptère du joueur occupe la zone qui va de la voiture jusqu'à stopDistance devant elle.
+    public bool IsBlockedByPlayer()
+    {
+        if (playerHull == null)
+        {
+            if (Time.unscaledTime < nextPlayerSearch)
+            {
+                return false;
+            }
+            nextPlayerSearch = Time.unscaledTime + 1f;
+            HelicopterFlight flight = FindFirstObjectByType<HelicopterFlight>();
+            playerHull = flight != null ? flight.Hull : null;
+            if (playerHull == null)
+            {
+                return false;
+            }
+        }
+
+        float halfLength = body != null ? body.size.z * 0.5f : 2.2f;
+        float reach = halfLength + stopDistance;
+        Vector3 center = transform.TransformPoint(new Vector3(0f, 0.8f, reach * 0.5f));
+        Vector3 halfExtents = new Vector3(1.1f, 0.9f, reach * 0.5f);
+        int count = Physics.OverlapBoxNonAlloc(center, halfExtents, nearby, transform.rotation, ~0, QueryTriggerInteraction.Collide);
+        for (int i = 0; i < count; i++)
+        {
+            if (nearby[i] == playerHull)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void AdvanceTarget()

@@ -33,7 +33,9 @@ public static class HelicoSceneBuilder
     private const string NextSceneName = "SceneFusee";
     private const float RocketScale = 4f;          // pièces Kenney de 1 m de large -> fusée d'environ 20 m
     private const float RocketZoneMargin = 10f;    // la transition se déclenche à moins de 10 m de la fusée
-    private const float SceneDuration = 60f;       // changement de scène forcé après 60 s
+    private const float BeamWidth = 8f;            // faisceau lumineux au-dessus de la fusée
+    private const float BeamHeight = 400f;
+    private static readonly Color BeamColor = new Color(1f, 0.78f, 0.4f, 1f);
 
     // Pièces empilées de bas en haut (hauteur de pose en unités Kenney, avant mise à l'échelle).
     private static readonly (string model, float y)[] RocketStack =
@@ -663,10 +665,40 @@ public static class HelicoSceneBuilder
             }
         }
 
+        AddCarPhysics(car);
         string path = $"{PrefabsDir}/Voiture.prefab";
         GameObject prefab = PrefabUtility.SaveAsPrefabAsset(car, path);
         Object.DestroyImmediate(car);
         return prefab;
+    }
+
+    // Collision de la voiture (carrosserie + habitacle) et Rigidbody cinématique (objet déplacé par script).
+    private static void AddCarPhysics(GameObject car)
+    {
+        BoxCollider box = GetOrAdd<BoxCollider>(car);
+        box.center = new Vector3(0f, 0.78f, 0f);
+        box.size = new Vector3(1.9f, 1.56f, 4.4f);
+        Rigidbody body = GetOrAdd<Rigidbody>(car);
+        body.isKinematic = true;
+        body.useGravity = false;
+    }
+
+    // Ajoute la collision au prefab Voiture existant : toutes les voitures de la scène en héritent,
+    // sans modifier la scène elle-même.
+    [MenuItem("Outils/Hélico/Rendre les voitures solides")]
+    public static void UpdateCarPrefab()
+    {
+        string path = $"{PrefabsDir}/Voiture.prefab";
+        if (AssetDatabase.LoadAssetAtPath<GameObject>(path) == null)
+        {
+            Debug.LogError($"HelicoSceneBuilder : {path} introuvable.");
+            return;
+        }
+        GameObject root = PrefabUtility.LoadPrefabContents(path);
+        AddCarPhysics(root);
+        PrefabUtility.SaveAsPrefabAsset(root, path);
+        PrefabUtility.UnloadPrefabContents(root);
+        Debug.Log("HelicoSceneBuilder : voitures solides (collision + Rigidbody cinématique sur le prefab Voiture).");
     }
 
     // ------------------------------------------------------------------ Hélicoptère et rig
@@ -775,20 +807,22 @@ public static class HelicoSceneBuilder
         }
 
         SetupCockpitFollow(cockpit.gameObject, FindDeep(rig.transform, "CenterEyeAnchor"));
+        BuildCockpitShell(cockpit);
         SetupRocketTransition();
+        UpdateCarPrefab();
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
         foreach (Object asset in OwnAssets)
         {
             AssetDatabase.SaveAssetIfDirty(asset);
         }
-        Debug.Log("HelicoSceneBuilder : scène mise à jour (cockpit qui suit le joueur, fusée, transition et indications).");
+        Debug.Log("HelicoSceneBuilder : scène mise à jour (cockpit qui suit le joueur, parois et plancher vitré, fusée, faisceau, transition et indications).");
     }
 
     // ------------------------------------------------------------------ Fusée et transition
 
     // Pose une fusée sur le toit du plus haut bâtiment et, autour, la zone de transition vers la scène
-    // fusée (script SceneTransition de l'équipe : fondu au noir, changement forcé après 60 s).
+    // fusée (script SceneTransition de l'équipe : fondu au noir, puis scène suivante quand la tête entre dans la zone).
     // Relançable : une fusée ou une transition déjà présentes sont remplacées.
     private static void SetupRocketTransition()
     {
@@ -873,6 +907,9 @@ public static class HelicoSceneBuilder
         rocketCollider.size = rocketBounds.size;
         MarkStatic(group.gameObject);
 
+        // Gros faisceau lumineux au-dessus de la fusée (repérable de toute la ville).
+        BuildRocketBeam(group, rocketBounds);
+
         // Fondu au noir (même réglage que les autres scènes) ; il fait aussi le fondu d'arrivée.
         OVRScreenFade fade = GetOrAdd<OVRScreenFade>(head.gameObject);
         SerializedObject fadeSo = new SerializedObject(fade);
@@ -892,13 +929,48 @@ public static class HelicoSceneBuilder
         transitionSo.FindProperty("head").objectReferenceValue = head;
         transitionSo.FindProperty("screenFade").objectReferenceValue = fade;
         transitionSo.FindProperty("fadeDuration").floatValue = 1f;
-        transitionSo.FindProperty("autoChange").boolValue = true;
-        transitionSo.FindProperty("autoChangeDelay").floatValue = SceneDuration;
         transitionSo.ApplyModifiedPropertiesWithoutUndo();
 
-        SetupGuidance(head, rocket.transform, transition);
+        SetupGuidance(head, rocket.transform);
 
         Debug.Log($"HelicoSceneBuilder : fusée posée sur {tallest.name} (toit à {roofBounds.max.y:0} m, fusée de {rocketBounds.size.y:0} m).");
+    }
+
+    // Faisceau : un cylindre avec le shader de Selamet (Custom/LightBeam) et son script BeamPulse,
+    // comme dans la scène fusée. Copie du matériau BeamMat pour ne pas modifier celui de Selamet.
+    private static void BuildRocketBeam(Transform parent, Bounds rocketBounds)
+    {
+        Material source = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/BeamMat.mat");
+        if (source == null)
+        {
+            Debug.LogWarning("HelicoSceneBuilder : Assets/Materials/BeamMat.mat introuvable, pas de faisceau.");
+            return;
+        }
+        string path = $"{MaterialsDir}/M_Helico_Faisceau.mat";
+        Material beamMaterial = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (beamMaterial == null)
+        {
+            EnsureFolder(MaterialsDir);
+            beamMaterial = new Material(source);
+            AssetDatabase.CreateAsset(beamMaterial, path);
+        }
+        beamMaterial.shader = source.shader;
+        beamMaterial.SetColor("_Color", BeamColor);
+        EditorUtility.SetDirty(beamMaterial);
+        OwnAssets.Add(beamMaterial);
+
+        // Le cylindre Unity fait 2 m de haut : échelle Y = moitié de la hauteur voulue.
+        GameObject beam = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        beam.name = "Faisceau";
+        Object.DestroyImmediate(beam.GetComponent<Collider>());
+        beam.transform.SetParent(parent, true);
+        beam.transform.position = new Vector3(rocketBounds.center.x, rocketBounds.max.y + BeamHeight * 0.5f, rocketBounds.center.z);
+        beam.transform.localScale = new Vector3(BeamWidth, BeamHeight * 0.5f, BeamWidth);
+        MeshRenderer beamRenderer = beam.GetComponent<MeshRenderer>();
+        beamRenderer.sharedMaterial = beamMaterial;
+        beamRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        beamRenderer.receiveShadows = false;
+        beam.AddComponent<BeamPulse>();
     }
 
     // ------------------------------------------------------------------ Indications vers la fusée
@@ -909,10 +981,10 @@ public static class HelicoSceneBuilder
     private const string HelpText =
         "Objectif : la fusée sur\nle plus haut gratte-ciel\n\nJoystick gauche : avancer\nJoystick droit : monter, descendre\n   et tourner\nGâchette : turbo";
 
-    // Flèche au bord de la vue (enfant de la caméra) + distance et compte à rebours au tableau de bord.
-    private static void SetupGuidance(Transform head, Transform rocket, SceneTransition transition)
+    // Flèche au bord de la vue (enfant de la caméra) + distance à la fusée au tableau de bord.
+    private static void SetupGuidance(Transform head, Transform rocket)
     {
-        // Tableau de bord : distance à la fusée, temps restant, objectif dans l'aide.
+        // Tableau de bord : distance à la fusée, objectif dans l'aide.
         OVRCameraRig rig = head.GetComponentInParent<OVRCameraRig>();
         Transform cockpit = rig != null ? rig.transform.Find(CockpitName) : null;
         if (cockpit != null)
@@ -922,7 +994,6 @@ public static class HelicoSceneBuilder
             {
                 SerializedObject so = new SerializedObject(instruments);
                 so.FindProperty("target").objectReferenceValue = rocket;
-                so.FindProperty("transition").objectReferenceValue = transition;
                 so.ApplyModifiedPropertiesWithoutUndo();
             }
             Transform help = cockpit.Find("Aide");
@@ -1058,15 +1129,93 @@ public static class HelicoSceneBuilder
         }
     }
 
+    // ------------------------------------------------------------------ Cabine anti-cinétose
+
+    // Anciennes pièces remplacées (scène générée avant les parois) et pièces de la version actuelle.
+    private static readonly string[] OldShellPieces = { "Garde_Corps_G", "Garde_Corps_D", "Pied_Console" };
+    private static readonly string[] ShellPieces =
+    {
+        "Plancher", "Ventre", "Paroi_Gauche", "Paroi_Droite", "Cadre_Vitre_G", "Cadre_Vitre_D",
+        "Cadre_Vitre_Avant", "Vitre_Plancher", "Support_Console"
+    };
+
+    // Parois pleines à gauche et à droite (la ville ne défile plus dans la vision périphérique,
+    // principale cause de cinétose) et plancher vitré devant les pieds pour continuer à voir la ville.
+    // Relançable : les pièces existantes sont remplacées.
+    private static void BuildCockpitShell(Transform c)
+    {
+        Material interior = MaterialOrLoad(ref matInterior, "M_Helico_Interieur", new Color(0.17f, 0.18f, 0.2f));
+        Material body = MaterialOrLoad(ref matBody, "M_Helico_Carlingue", new Color(0.78f, 0.2f, 0.12f));
+        Material glass = GetOrCreateGlassMaterial("M_Helico_Vitre", new Color(0.55f, 0.75f, 0.9f, 0.18f));
+
+        foreach (string pieceName in OldShellPieces.Concat(ShellPieces))
+        {
+            for (Transform old = c.Find(pieceName); old != null; old = c.Find(pieceName))
+            {
+                Object.DestroyImmediate(old.gameObject);
+            }
+        }
+
+        // Plancher plein à l'arrière, vitre de 1,4 × 0,75 m à l'avant, encadrée.
+        CreatePrimitive(PrimitiveType.Cube, "Plancher", c, new Vector3(0f, -0.04f, -0.25f), new Vector3(1.8f, 0.08f, 1.2f), interior);
+        CreatePrimitive(PrimitiveType.Cube, "Ventre", c, new Vector3(0f, -0.3f, -0.5f), new Vector3(1.9f, 0.45f, 1.5f), body);
+        CreatePrimitive(PrimitiveType.Cube, "Cadre_Vitre_G", c, new Vector3(-0.8f, -0.04f, 0.75f), new Vector3(0.2f, 0.08f, 0.8f), interior);
+        CreatePrimitive(PrimitiveType.Cube, "Cadre_Vitre_D", c, new Vector3(0.8f, -0.04f, 0.75f), new Vector3(0.2f, 0.08f, 0.8f), interior);
+        CreatePrimitive(PrimitiveType.Cube, "Cadre_Vitre_Avant", c, new Vector3(0f, -0.04f, 1.12f), new Vector3(1.8f, 0.08f, 0.06f), interior);
+        GameObject window = CreatePrimitive(PrimitiveType.Cube, "Vitre_Plancher", c, new Vector3(0f, -0.04f, 0.72f),
+            new Vector3(1.4f, 0.02f, 0.74f), glass);
+        window.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+
+        // Parois latérales pleines, du plancher au toit, entre les montants avant et arrière.
+        CreatePrimitive(PrimitiveType.Cube, "Paroi_Gauche", c, new Vector3(-0.98f, 1.1f, 0.15f), new Vector3(0.06f, 2.2f, 2f), interior);
+        CreatePrimitive(PrimitiveType.Cube, "Paroi_Droite", c, new Vector3(0.98f, 1.1f, 0.15f), new Vector3(0.06f, 2.2f, 2f), interior);
+
+        // Barre qui tient le tableau de bord (remplace le pied, qui aurait caché la vitre).
+        CreatePrimitive(PrimitiveType.Cube, "Support_Console", c, new Vector3(0f, 0.93f, 1.04f), new Vector3(1.86f, 0.06f, 0.06f), body);
+    }
+
+    // Verre teinté transparent (URP Lit en mode Transparent).
+    private static Material GetOrCreateGlassMaterial(string name, Color color)
+    {
+        if (litShader == null)
+        {
+            litShader = Shader.Find("Universal Render Pipeline/Lit");
+        }
+        string path = $"{MaterialsDir}/{name}.mat";
+        Material material = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (material == null)
+        {
+            EnsureFolder(MaterialsDir);
+            material = new Material(litShader);
+            AssetDatabase.CreateAsset(material, path);
+        }
+        material.shader = litShader;
+        material.SetColor("_BaseColor", color);
+        material.SetFloat("_Smoothness", 0.9f);
+        material.SetFloat("_Surface", 1f);
+        material.SetFloat("_Blend", 0f);
+        material.SetFloat("_ZWrite", 0f);
+        material.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+        material.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+        material.SetFloat("_SrcBlendAlpha", (float)UnityEngine.Rendering.BlendMode.One);
+        material.SetFloat("_DstBlendAlpha", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+        material.SetOverrideTag("RenderType", "Transparent");
+        material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+        material.DisableKeyword("_ALPHATEST_ON");
+        material.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+        EditorUtility.SetDirty(material);
+        OwnAssets.Add(material);
+        return material;
+    }
+
     private static GameObject BuildCockpit(Transform rig, out BoxCollider hull, out TextMesh display, out GameObject rotorSound)
     {
         GameObject cockpit = new GameObject(CockpitName);
         Transform c = cockpit.transform;
         c.SetParent(rig, false);
 
-        // Cabine (le plancher est au niveau du sol réel du joueur).
-        CreatePrimitive(PrimitiveType.Cube, "Plancher", c, new Vector3(0f, -0.04f, 0.1f), new Vector3(1.8f, 0.08f, 1.7f), matInterior);
-        CreatePrimitive(PrimitiveType.Cube, "Ventre", c, new Vector3(0f, -0.3f, -0.1f), new Vector3(1.9f, 0.45f, 2.3f), matBody);
+        // Cabine (le plancher est au niveau du sol réel du joueur) : plancher vitré à l'avant, parois latérales.
+        BuildCockpitShell(c);
         CreatePrimitive(PrimitiveType.Cube, "Montant_AvG", c, new Vector3(-0.95f, 1.1f, 1.15f), new Vector3(0.07f, 2.2f, 0.07f), matBody);
         CreatePrimitive(PrimitiveType.Cube, "Montant_AvD", c, new Vector3(0.95f, 1.1f, 1.15f), new Vector3(0.07f, 2.2f, 0.07f), matBody);
         CreatePrimitive(PrimitiveType.Cube, "Montant_ArG", c, new Vector3(-0.95f, 1.1f, -0.85f), new Vector3(0.07f, 2.2f, 0.07f), matBody);
@@ -1076,8 +1225,6 @@ public static class HelicoSceneBuilder
         CreatePrimitive(PrimitiveType.Cube, "Cloison_Arriere", c, new Vector3(0f, 0.575f, -0.88f), new Vector3(1.9f, 1.15f, 0.05f), matInterior);
         CreatePrimitive(PrimitiveType.Cube, "Barre_Arriere", c, new Vector3(0f, 2.0f, -0.88f), new Vector3(1.9f, 0.06f, 0.06f), matBody);
         CreatePrimitive(PrimitiveType.Cube, "Barre_Avant", c, new Vector3(0f, 0.45f, 1.15f), new Vector3(1.9f, 0.06f, 0.06f), matBody);
-        CreatePrimitive(PrimitiveType.Cube, "Garde_Corps_G", c, new Vector3(-0.95f, 0.9f, 0.15f), new Vector3(0.05f, 0.05f, 2f), matMetal);
-        CreatePrimitive(PrimitiveType.Cube, "Garde_Corps_D", c, new Vector3(0.95f, 0.9f, 0.15f), new Vector3(0.05f, 0.05f, 2f), matMetal);
 
         // Patins.
         foreach (float x in new[] { -0.9f, 0.9f })
@@ -1087,8 +1234,7 @@ public static class HelicoSceneBuilder
             CreatePrimitive(PrimitiveType.Cube, "Support", c, new Vector3(x, -0.45f, -0.7f), new Vector3(0.06f, 0.35f, 0.06f), matMetal);
         }
 
-        // Tableau de bord.
-        CreatePrimitive(PrimitiveType.Cube, "Pied_Console", c, new Vector3(0f, 0.42f, 0.85f), new Vector3(0.3f, 0.84f, 0.25f), matInterior);
+        // Tableau de bord (tenu par une barre entre les montants avant, pour laisser la vitre du plancher dégagée).
         GameObject console = CreatePrimitive(PrimitiveType.Cube, "Console", c, new Vector3(0f, 0.9f, 0.8f), new Vector3(1.4f, 0.1f, 0.42f), matInterior);
         console.transform.localRotation = Quaternion.Euler(-30f, 0f, 0f);
         GameObject screen = CreatePrimitive(PrimitiveType.Cube, "Ecran", c, new Vector3(0.18f, 0.955f, 0.78f), new Vector3(0.5f, 0.01f, 0.26f), matScreen);

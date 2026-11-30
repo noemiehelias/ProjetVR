@@ -46,7 +46,8 @@ public class HelicopterFlight : MonoBehaviour
     [Header("Collisions")]
     [SerializeField] private float skinWidth = 0.05f;
 
-    // Lu par le son, les instruments et la vignette.
+    // Lu par le son, les instruments, la vignette et les voitures.
+    public BoxCollider Hull => hull;
     public Vector3 Velocity => velocity;
     public float Speed01 => Mathf.Clamp01(velocity.magnitude / (horizontalSpeed * boostMultiplier));
     public float Altitude => transform.position.y;

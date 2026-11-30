@@ -13,10 +13,6 @@ public class SceneTransition : MonoBehaviour
     private Collider zone;
     private bool hasTransitioned = false;
 
-    // Pour le tableau de bord de l'hélico
-    public float TimeRemaining => autoChange ? Mathf.Max(0f, autoChangeDelay - timer) : float.PositiveInfinity;
-    public bool HasTransitioned => hasTransitioned;
-
     private void Awake()
     {
         zone = GetComponent<Collider>();

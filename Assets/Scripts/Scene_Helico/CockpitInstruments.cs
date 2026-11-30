@@ -1,7 +1,6 @@
 using UnityEngine;
 
-// Affiche sur le tableau de bord du cockpit : l'altitude, la vitesse, la distance à la fusée
-// et le temps restant avant le départ automatique vers la scène suivante.
+// Affiche sur le tableau de bord du cockpit : l'altitude, la vitesse et la distance à la fusée.
 public class CockpitInstruments : MonoBehaviour
 {
     [Header("Références")]
@@ -9,15 +8,9 @@ public class CockpitInstruments : MonoBehaviour
     [SerializeField] private TextMesh display;
 
     [Header("Objectif (optionnel)")]
-    [Tooltip("La fusée : sa distance est affichée.")]
+    [Tooltip("La fusée : sa distance est affichée. Laisser vide pour ne pas afficher la ligne.")]
     [SerializeField] private Transform target;
     [SerializeField] private string targetName = "FUSÉE";
-    [Tooltip("Transition vers la scène suivante : le temps restant est affiché.")]
-    [SerializeField] private SceneTransition transition;
-    [Tooltip("Sous ce temps (s), le texte passe en orange.")]
-    [SerializeField] private float warningTime = 10f;
-    [SerializeField] private Color normalColor = new Color(0.35f, 1f, 0.6f);
-    [SerializeField] private Color warningColor = new Color(1f, 0.55f, 0.15f);
 
     [Header("Affichage")]
     [SerializeField] private float refreshInterval = 0.1f;
@@ -52,19 +45,6 @@ public class CockpitInstruments : MonoBehaviour
             text += $"\n{targetName}  {distance,4:0} m";
         }
 
-        Color color = normalColor;
-        if (transition != null && !float.IsInfinity(transition.TimeRemaining))
-        {
-            float remaining = transition.TimeRemaining;
-            int seconds = Mathf.CeilToInt(remaining);
-            text += transition.HasTransitioned ? "\nDÉCOLLAGE !" : $"\nDÉPART  {seconds / 60}:{seconds % 60:00}";
-            if (remaining <= warningTime)
-            {
-                color = warningColor;
-            }
-        }
-
         display.text = text;
-        display.color = color;
     }
 }
