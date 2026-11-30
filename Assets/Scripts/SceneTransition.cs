@@ -10,13 +10,8 @@ public class SceneTransition : MonoBehaviour
     [SerializeField] private OVRScreenFade screenFade; // optionnel : auto-détecté
     [SerializeField] private float fadeDuration = 1f;
 
-    [Header("Changement automatique")]
-    [SerializeField] private bool autoChange = true;
-    [SerializeField] private float autoChangeDelay = 60f; // secondes
-
     private Collider zone;
     private bool hasTransitioned = false;
-    private float timer = 0f;
 
     // Pour le tableau de bord de l'hélico
     public float TimeRemaining => autoChange ? Mathf.Max(0f, autoChangeDelay - timer) : float.PositiveInfinity;
@@ -35,24 +30,10 @@ public class SceneTransition : MonoBehaviour
 
     private void Update()
     {
-        if (hasTransitioned)
+        if (hasTransitioned || head == null)
             return;
 
-        // 1) Changement automatique après le délai
-        if (autoChange)
-        {
-            timer += Time.deltaTime;
-            if (timer >= autoChangeDelay)
-            {
-                StartTransition();
-                return;
-            }
-        }
-
-        // 2) Changement si la tête entre dans la zone
-        if (head == null)
-            return;
-
+        // Changement si la tête entre dans la zone
         Vector3 p = head.position;
         if ((zone.ClosestPoint(p) - p).sqrMagnitude < 0.0001f)
             StartTransition();

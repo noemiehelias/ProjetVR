@@ -1,52 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &512210571525704347
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5125901576826774961}
-  - component: {fileID: 3096438752603995381}
-  m_Layer: 0
-  m_Name: Pivot
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5125901576826774961
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 512210571525704347}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 3941778431189804082}
-  m_Father: {fileID: 5430466865017631540}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3096438752603995381
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 512210571525704347}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c34a2d8bcef4834094d45cc5d995395, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CelestialOrbit
-  orbitPeriodInHours: 655
-  timeScale: 1000
 --- !u!1 &2106334758254314982
 GameObject:
   m_ObjectHideFlags: 0
@@ -60,7 +13,6 @@ GameObject:
   - component: {fileID: 1907849090071028939}
   - component: {fileID: 3503889209340264336}
   - component: {fileID: 3308420319310675338}
-  - component: {fileID: 830612883887714879}
   - component: {fileID: 9207233910844527485}
   m_Layer: 0
   m_Name: Earth
@@ -82,7 +34,7 @@ Transform:
   m_LocalScale: {x: 0.08134711, y: 0.08134711, z: 0.08134711}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5125901576826774961}
+  - {fileID: 3941778431189804082}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &4736210768514267901
@@ -190,20 +142,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &830612883887714879
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2106334758254314982}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c34a2d8bcef4834094d45cc5d995395, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CelestialOrbit
-  orbitPeriodInHours: 8766
-  timeScale: 1000
 --- !u!114 &9207233910844527485
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248,11 +186,11 @@ Transform:
   m_GameObject: {fileID: 4407057353598887762}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.8, y: 0, z: -0.253}
-  m_LocalScale: {x: 0.40603, y: 0.40603, z: 0.40603}
+  m_LocalPosition: {x: 1.8, y: 0, z: -0.25300258}
+  m_LocalScale: {x: 0.40602997, y: 0.40602997, z: 0.40602997}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5125901576826774961}
+  m_Father: {fileID: 5430466865017631540}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &3718807993335975804
 MeshFilter:
