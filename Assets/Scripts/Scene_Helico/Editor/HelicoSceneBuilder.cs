@@ -806,6 +806,7 @@ public static class HelicoSceneBuilder
             return;
         }
 
+        DisableGroundLocomotion(rig.transform);
         SetupCockpitFollow(cockpit.gameObject, FindDeep(rig.transform, "CenterEyeAnchor"));
         BuildCockpitShell(cockpit);
         SetupRocketTransition();
@@ -1105,12 +1106,16 @@ public static class HelicoSceneBuilder
 
     // Le rig d'interaction Meta contient une locomotion au sol (gravité, glissement, téléportation,
     // rotation) qui entrerait en conflit avec le vol : on la désactive dans cette scène uniquement.
+    // WallPenetrationTunneling en fait partie : il lance un rayon entre la tête "logique" du personnage
+    // (figée une fois PlayerController désactivé) et la vraie tête, et grise la vue dès que ce rayon
+    // touche un collider (mains, manettes...). Sans la locomotion au sol, il ne produit que des flashs gris.
     private static void DisableGroundLocomotion(Transform rig)
     {
         string[] toDisable =
         {
             "PlayerController", "BodyTeleportInteractor",
-            "LocomotionControllerInteractorGroup", "MicroGesturesLocomotionHandInteractorGroup"
+            "LocomotionControllerInteractorGroup", "MicroGesturesLocomotionHandInteractorGroup",
+            "WallPenetrationTunneling"
         };
         foreach (Transform t in rig.GetComponentsInChildren<Transform>(true))
         {
