@@ -69,6 +69,7 @@ Pour que la simulation XR de Meta fonctionne sur nos machines, il a fallu forcer
 2. **Hélicoptère** : le joueur est dans l'hélicoptère et regarde la ville autour de lui.
 3. **Fusée** : le joueur est dans la fusée et traverse le système solaire.
 4. **Crédits** : écran de fin.
+   
 **Passer d'une scène à l'autre :** les passages se font par un **fondu au noir**. Un **rayon de lumière** indique l'endroit qui mène à la scène suivante (par exemple au-dessus de la souris dans la scène de la fourmi). Les objets que l'on peut attraper sont entourés d'**étincelles**, qui disparaissent quand on les saisit et réapparaissent quand on les lâche.
  
 ---
